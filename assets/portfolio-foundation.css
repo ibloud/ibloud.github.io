@@ -391,11 +391,11 @@ body.ll-card-lab{color-scheme:dark;--bg:#101014;--panel:#1b1a22;--line:#44404c;-
 .world-map .world-board{position:relative;isolation:isolate;overflow:hidden;background:#171525;border:1px solid #8b7aa6;border-radius:1.25rem;padding:clamp(1rem,3vw,2rem);color:#f8f1ff;display:grid;gap:1rem}
 .world-map .world-board::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 28% 20%,transparent 0 25px,#a795c21a 26px 27px,transparent 28px 53px),radial-gradient(ellipse at 20% 20%,#42365f 0,transparent 52%),radial-gradient(ellipse at 83% 70%,#243f4b 0,transparent 58%);pointer-events:none}
 .world-map .world-hub{max-width:48rem;width:100%;margin:auto;text-align:center;background:#241c38;border:2px solid #c8b1ed;border-radius:1rem;padding:1.2rem}
-.world-map .world-hub h3{font-family:LoptrEditorial,Georgia,serif;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:.3rem 0 .6rem;color:#fff}
+.world-map .world-hub :is(h2,h3){font-family:LoptrEditorial,Georgia,serif;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:.3rem 0 .6rem;color:#fff}
 .world-map .world-hub p{max-width:65ch;margin:.5rem auto;color:#e3d7f1}
 .world-map .world-zones{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .world-map .world-zone{min-width:0;border:1px solid #b09cc9;border-top:4px solid var(--zone-color,#d4b9f4);border-radius:1rem;padding:1rem;background:#211b31;display:flex;flex-direction:column;gap:.5rem}
-.world-map .world-zone h3{font-family:LoptrEditorial,Georgia,serif;font-size:clamp(1.4rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:normal;color:#fff;margin:0}
+.world-map .world-zone :is(h2,h3){font-family:LoptrEditorial,Georgia,serif;font-size:clamp(1.4rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:normal;color:#fff;margin:0}
 .world-map .world-zone p{font-size:1rem;color:#e0d6ee;max-width:none;margin:.25rem 0}
 .world-map .world-zone .world-label,.world-map .world-hub .world-label{font-size:.85rem;line-height:1.4;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--zone-color,#d4b9f4)}
 .world-map .world-zone ul{list-style:none;padding:0;margin:0;display:grid;gap:.25rem}
@@ -409,3 +409,11 @@ body.ll-card-lab{color-scheme:dark;--bg:#101014;--panel:#1b1a22;--line:#44404c;-
 @media(min-width:45rem){.world-map .world-zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:70rem){.world-map .world-zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(forced-colors:active){.world-map .world-board,.world-map .world-zone,.world-map .world-hub{border:1px solid CanvasText}}
+
+/* Standalone human sitemap; previous ecosystem anchor remains a compact link. */
+.ll-world-sitemap .world-map h1{font-family:LoptrEditorial,Georgia,serif;font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.2;letter-spacing:normal;margin:.5rem 0 1rem;overflow-wrap:anywhere}
+.ll-world-sitemap .world-site-index{columns:2 18rem;column-gap:2rem;padding-inline-start:1.25rem}
+.ll-world-sitemap .world-site-index li{break-inside:avoid;line-height:1.6;margin-bottom:.4rem;overflow-wrap:anywhere}
+.ll-world-sitemap .world-site-index a{display:inline-flex;align-items:center;min-height:3rem}
+.ll-world-sitemap details summary{min-height:3rem;padding:.65rem 0;cursor:pointer}
+@media(max-width:45rem){.ll-world-sitemap .world-site-index{columns:1}}
