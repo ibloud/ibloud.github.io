@@ -41,7 +41,7 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  assert.equal(await page.locator('.world-board').count(),0,'map no longer pushes ecosystem content down');
  assert.equal(await page.locator('nav[aria-label="Main navigation"] a').filter({hasText:'World Map'}).getAttribute('href'),'../sitemap/');
  const mapPage=await context.newPage();await mapPage.goto(BASE+'/sitemap/');
- const map=mapPage.locator('#world-map');assert.equal(await map.locator('.world-zone').count(),6);assert.equal(await map.locator('a[href="https://github.com/ibloud/sewers-and-shadows-bot/blob/main/docs/CHAPTER-REVIEW.md"]').count(),1);
+ const map=mapPage.locator('#world-map');assert.equal(await map.locator('.world-zone').count(),6);assert.equal(await map.locator('a[href="https://ibloud.github.io/sewers-and-shadows-bot/#chapter"]').count(),1);
  const mapLinks=map.locator('.world-zone a');await mapLinks.first().focus();assert.equal(await mapLinks.first().evaluate(el=>getComputedStyle(el).outlineStyle),'solid');await mapPage.keyboard.press('Tab');assert.ok(await mapLinks.nth(1).evaluate(el=>el===document.activeElement));
  for(const width of [320,768,1024,1440]) for(const theme of ['dark','light']){
   await mapPage.setViewportSize({width,height:1000});await mapPage.evaluate(t=>document.documentElement.dataset.theme=t,theme);
