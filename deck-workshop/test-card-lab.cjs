@@ -8,7 +8,7 @@ function fixture(file){
  const get=id=>{if(!elements.has(id))elements.set(id,new El(id));return elements.get(id)};
  const tabs=[get('tab-sealed'),get('tab-violet')];
  const document={getElementById:get,createElement:()=>new El(),querySelectorAll:()=>tabs,activeElement:null};
- const ctx=vm.createContext({document});
+ const ctx=vm.createContext({document,confirm:()=>true});
  const code=source.match(/<script>\s*const cards=([\s\S]+?)<\/script>/)[0].replace(/^<script>/,'').replace(/<\/script>$/,'');
  vm.runInContext(code,ctx);
  return {get,tabs,document,run:s=>vm.runInContext(s,ctx),click:id=>get(id).click()};
@@ -26,3 +26,5 @@ test('card selection retains focus and tabs support arrow, Home and End',()=>{
  f.tabs[0].listeners.keydown({key:'End',preventDefault(){}});assert.equal(f.tabs[1].attrs['aria-selected'],'true');assert.equal(f.tabs[0].tabIndex,-1);assert.equal(f.get('sealed').hidden,true);
  f.tabs[1].listeners.keydown({key:'Home',preventDefault(){}});assert.equal(f.tabs[0].attrs['aria-selected'],'true');assert.equal(f.get('violet').hidden,true);
 });
+
+test('quick start and tabletop controls reflect available actions',()=>{const f=fixture('card-lab.html');assert.equal(f.get('draw').disabled,true);f.click('quickStart');assert.equal(f.get('drawCount').textContent,52);assert.equal(f.get('draw').disabled,false);assert.equal(f.document.activeElement,f.get('draw'));f.click('draw');assert.equal(f.get('handCount').textContent,1);assert.equal(f.get('discardSelected').disabled,true);f.get('hand').children[0].click();assert.equal(f.get('discardSelected').disabled,false);f.click('discardSelected');assert.equal(f.get('returnDiscard').disabled,false);f.click('returnDiscard');assert.equal(f.get('returnDiscard').disabled,true);f.click('openBuilder');assert.equal(f.get('builder').open,true);assert.equal(f.document.activeElement,f.get('search'));});
