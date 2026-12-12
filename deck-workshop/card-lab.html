@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101014"><title>Card Lab · Loptr Lab</title><meta name="description" content="Browse and test the preserved Sealed Deck card reference in a local-only sandbox, separate from the current Veiled Dominion and Violet’s Revenge game systems."><link rel="canonical" href="https://ibloud.github.io/deck-workshop/card-lab.html"><link rel="stylesheet" href="../assets/portfolio-foundation.css"><script src="../assets/portfolio-theme.js"></script><script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meet Dominique","item":"https://ibloud.github.io/"},{"@type":"ListItem","position":2,"name":"Loptr Lab Ecosystem","item":"https://ibloud.github.io/ecosystem/"},{"@type":"ListItem","position":3,"name":"Deck Workshop","item":"https://ibloud.github.io/deck-workshop/"},{"@type":"ListItem","position":4,"name":"Card Lab","item":"https://ibloud.github.io/deck-workshop/card-lab.html"}]}</script></head><body class="ll-card-lab"><a class="skip-link" href="#main">Skip to main content</a><header class="ll-unified-header"><div class="ll-unified-inner"><a class="ll-unified-brand" href="../">Dominique Devereaux</a><nav class="ll-unified-nav" aria-label="Main navigation"><a href="../">Meet Dominique</a><a href="../ecosystem/">Ecosystem</a><a href="../research/">Research proposal</a><a href="../collaborate/">Collaborate</a><a href="../provenance/">Provenance &amp; AI</a></nav></div><p class="eyebrow">Loptr Lab · Card workshop</p><h1>Card Lab</h1><p class="muted">Browse, inspect, assemble and test card handling on iPad or desktop.</p></header><main id="main" tabindex="-1"><nav class="workshop-breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><a href="./">Deck Workshop</a><span aria-hidden="true">/</span><span aria-current="page">Card Lab</span></nav><p><a href="../sitemap/">Return to World Map</a></p>
+<div class="tabs" role="tablist" aria-label="Choose a card reference"><button id="tab-sealed" role="tab" aria-selected="true" aria-controls="sealed">Veiled Dominion · Sealed Deck</button><button id="tab-violet" role="tab" tabindex="-1" aria-selected="false" aria-controls="violet">Violet’s Revenge</button></div>
+<section id="sealed" role="tabpanel" aria-labelledby="tab-sealed">
+<div class="notice"><strong>Legacy system, clearly bounded.</strong><p class="muted">This is the preserved 52 Cards of War reference from the legacy Veiled Dominion card/dice/chess design. It is not the current four-player Veiled Dominion rules engine. Card text is preserved as reference; the tabletop controls below test card handling only and do not adjudicate game rules.</p></div>
+<section class="lab-table" aria-labelledby="table-title">
+<div class="lab-table-heading"><h2 id="table-title">Tabletop test</h2><p class="muted">Start with the full deck or build a custom one below. Cards are handled locally; no game rules are adjudicated.</p></div>
+<div class="lab-start actions"><button id="quickStart" class="lab-primary">Load full deck &amp; shuffle</button><button id="openBuilder">Build a custom deck</button></div>
+<div class="lab-counts" aria-label="Card counts"><div>Draw pile <strong id="drawCount">0</strong></div><div>Hand <strong id="handCount">0</strong></div><div>Discard <strong id="discardCount">0</strong></div></div>
+<p id="status" class="lab-status" role="status" aria-live="polite">Ready. Load a full deck or build a custom deck.</p>
+<div class="lab-round-actions actions"><button id="draw" class="lab-primary" disabled>Draw 1</button><button id="shuffle" disabled>Shuffle draw pile</button><button id="discardSelected" disabled>Discard selected</button><button id="returnDiscard" disabled>Return discard</button></div>
+<section class="zone lab-hand" aria-labelledby="hand-title"><h3 id="hand-title">Your hand</h3><p id="handHint" class="muted">Draw a card to begin.</p><div id="hand" class="chips" role="group" aria-label="Cards in hand"></div></section>
+<details class="zone lab-discard" id="discardPanel"><summary>Inspect discard pile</summary><div id="discard" class="chips"></div></details>
+<details class="lab-reset"><summary>Reset or clear test deck</summary><div class="actions"><button id="reset">Reset to full 52-card deck</button><button id="clearDeck">Clear test deck</button></div></details>
+</section>
+<details class="lab-builder" id="builder"><summary>Deck builder · select and filter cards</summary><p class="muted">Select catalogue cards, then add them to the draw pile. Cards already in the draw pile, hand or discard cannot be duplicated.</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Search card name or text" aria-label="Search cards"><select id="suit" aria-label="Filter by suit"><option value="">All suits</option><option value="♠">♠ Conquest</option><option value="♥">♥ Restoration</option><option value="♦">♦ Intelligence</option><option value="♣">♣ Fortification</option></select><select id="kind" aria-label="Filter card type"><option value="">All ranks</option><option value="pip">Number cards</option><option value="face">Court / fate cards</option></select><span class="count" id="catalogueCount">52 cards</span></div>
+<div class="lab-builder-actions actions"><button id="addSelected" disabled>Add selected (0)</button><button id="addFiltered">Add all filtered</button><button id="removeSelected" disabled>Remove selected from draw pile</button><button id="clearSelection" disabled>Clear selection</button></div>
+<p id="builderStatus" class="muted" role="status"></p>
+<div id="catalogue" class="grid" role="group" aria-label="Sealed Deck catalogue"></div><p><a href="#table-title">Return to tabletop</a></p></details>
+
+</section>
+<section id="violet" role="tabpanel" aria-labelledby="tab-violet" hidden><div class="notice card-lab-notice-violet"><strong>Separate game. Separate card authority.</strong><p class="muted">Violet’s Revenge’s horror prototype and proposed card game are not the Veiled Dominion Sealed Deck. The archived Violet-themed edition is visual art direction only. No canonical Violet card list or complete card rules are imported here.</p></div><h2>Violet’s Revenge card system</h2><p class="muted">This workspace is reserved for the separately sourced Violet’s Revenge deck. The card-game scope, mechanics plan and legacy bot do not establish a complete approved deck or rules engine yet.</p><p><a href="https://github.com/ibloud/violets-revenge/blob/main/docs/VIOLETS-REVENGE-CARD-DEMO-SCOPE.md" class="card-lab-link-violet">Open canonical card-demo scope</a> · <a href="https://github.com/ibloud/violets-revenge/blob/main/docs/VIOLETS-REVENGE-MECHANICS-PLAN.md" class="card-lab-link-violet">Review proposed mechanics</a></p></section>
+</main><footer>Source: <a href="https://github.com/ibloud/ibloud.github.io/blob/archive/sites-deck-collection-2026-11-17/source/card-sources.json" class="card-lab-link-gold">preserved card-sources.json</a> · Card Lab is a local review tool. No notes, game state or card actions are sent to a server.</footer>
+<script>
+const cards=[
+  {
+    "id": "♠2",
+    "suit": "♠",
+    "rank": "2",
+    "name": "Skirmish Strike",
+    "text": "Attack str. 2. Weakest blade, but costs nothing in return.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠3",
+    "suit": "♠",
+    "rank": "3",
+    "name": "Raiding Party",
+    "text": "Attack str. 3. On success, opponent discards 1 card at random.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠4",
+    "suit": "♠",
+    "rank": "4",
+    "name": "Flanking Thrust",
+    "text": "Attack str. 4. May target any piece, ignoring normal movement range once in Phase III.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠5",
+    "suit": "♠",
+    "rank": "5",
+    "name": "War March",
+    "text": "Attack str. 5. If blocked, you still advance 1 square in Phase III.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠6",
+    "suit": "♠",
+    "rank": "6",
+    "name": "Iron Assault",
+    "text": "Attack str. 6. Opponent's block card must exceed this value, not just match it.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠7",
+    "suit": "♠",
+    "rank": "7",
+    "name": "Siege Blade",
+    "text": "Attack str. 7. On win, gain +1 bonus to confirmation dice roll.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠8",
+    "suit": "♠",
+    "rank": "8",
+    "name": "Vanguard Charge",
+    "text": "Attack str. 8. Play with a second Spades card to combine their values.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠9",
+    "suit": "♠",
+    "rank": "9",
+    "name": "Blood Oath",
+    "text": "Attack str. 9. If this attack is blocked, opponent must reveal 1 hidden piece.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠10",
+    "suit": "♠",
+    "rank": "10",
+    "name": "Conqueror's Edge",
+    "text": "Attack str. 10. On victory, immediately draw 1 card from the discard pile.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥2",
+    "suit": "♥",
+    "rank": "2",
+    "name": "Ember Spark",
+    "text": "Recover 1 RP. Kindle the flame — small but certain.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥3",
+    "suit": "♥",
+    "rank": "3",
+    "name": "Field Dressing",
+    "text": "Recover 2 RP or draw 1 card. Choose before playing.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥4",
+    "suit": "♥",
+    "rank": "4",
+    "name": "Healer's Touch",
+    "text": "Recover 2 RP and grant one Pawn a +1 shield buff in Phase III.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥5",
+    "suit": "♥",
+    "rank": "5",
+    "name": "Rallying Cry",
+    "text": "Recover 3 RP or remove one negative status from your pieces.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥6",
+    "suit": "♥",
+    "rank": "6",
+    "name": "Valor's Gift",
+    "text": "Draw 2 cards. Opponent may also draw 1 — generosity is its own weapon.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥7",
+    "suit": "♥",
+    "rank": "7",
+    "name": "Mender's Grace",
+    "text": "Recover 4 RP. If you have no cards left after playing, draw 2 instead.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥8",
+    "suit": "♥",
+    "rank": "8",
+    "name": "Lifeblood Surge",
+    "text": "Recover 4 RP and restore 1 previously spent Phase I upgrade token.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥9",
+    "suit": "♥",
+    "rank": "9",
+    "name": "Undying Resolve",
+    "text": "Recover 5 RP. Your next chess piece that would be captured survives with 1 HP instead.",
+    "kind": "pip"
+  },
+  {
+    "id": "♥10",
+    "suit": "♥",
+    "rank": "10",
+    "name": "Phoenix Rite",
+    "text": "Recover all lost RP from this phase. Once per game — the full restoration.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦2",
+    "suit": "♦",
+    "rank": "2",
+    "name": "Whisper Network",
+    "text": "Peek at the top card of the draw pile. Replace or leave it.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦3",
+    "suit": "♦",
+    "rank": "3",
+    "name": "Scout's Report",
+    "text": "Peek at 1 random card from opponent's hand without revealing it.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦4",
+    "suit": "♦",
+    "rank": "4",
+    "name": "Spy's Glance",
+    "text": "Look at any 2 cards in opponent's hand. Do not reveal.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦5",
+    "suit": "♦",
+    "rank": "5",
+    "name": "Courier Intercept",
+    "text": "Look at opponent's entire hand for 5 seconds. No stealing.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦6",
+    "suit": "♦",
+    "rank": "6",
+    "name": "Shadow Mapwork",
+    "text": "Force opponent to reveal 1 hidden chess piece's location (not type).",
+    "kind": "pip"
+  },
+  {
+    "id": "♦7",
+    "suit": "♦",
+    "rank": "7",
+    "name": "Agent Extraction",
+    "text": "Steal 1 specific card from opponent's hand (name the card; if absent, steal random).",
+    "kind": "pip"
+  },
+  {
+    "id": "♦8",
+    "suit": "♦",
+    "rank": "8",
+    "name": "False Orders",
+    "text": "Steal 1 random card and swap it for 1 card from your hand.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦9",
+    "suit": "♦",
+    "rank": "9",
+    "name": "Black Cipher",
+    "text": "Steal 2 random cards from opponent's hand. Opponent draws 1 in compensation.",
+    "kind": "pip"
+  },
+  {
+    "id": "♦10",
+    "suit": "♦",
+    "rank": "10",
+    "name": "Grand Betrayal",
+    "text": "Steal up to 3 cards of your choice. Opponent may only play defense cards next turn.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣2",
+    "suit": "♣",
+    "rank": "2",
+    "name": "Wicker Shield",
+    "text": "Block str. 2. Fragile but fast — can be played as a reaction instantly.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣3",
+    "suit": "♣",
+    "rank": "3",
+    "name": "Leather Guard",
+    "text": "Block str. 3. If this fully absorbs an attack, draw 1 card.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣4",
+    "suit": "♣",
+    "rank": "4",
+    "name": "Iron Buckler",
+    "text": "Block str. 4. Reduce any attack to 0 if within 2 of this card's value.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣5",
+    "suit": "♣",
+    "rank": "5",
+    "name": "Tower Shield",
+    "text": "Block str. 5. Hold as a Phase III armor buff instead: +1 to one confirmation roll.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣6",
+    "suit": "♣",
+    "rank": "6",
+    "name": "Bulwark Wall",
+    "text": "Block str. 6. On full block, counter for 1 RP damage back to attacker.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣7",
+    "suit": "♣",
+    "rank": "7",
+    "name": "War Phalanx",
+    "text": "Block str. 7. May protect a chess piece from capture once in Phase III.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣8",
+    "suit": "♣",
+    "rank": "8",
+    "name": "Fortress Gate",
+    "text": "Block str. 8. If held in hand at Phase III start, fortify one chess square permanently.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣9",
+    "suit": "♣",
+    "rank": "9",
+    "name": "Ironclad Aegis",
+    "text": "Block str. 9. After blocking, immediately play any 1 card from hand for free.",
+    "kind": "pip"
+  },
+  {
+    "id": "♣10",
+    "suit": "♣",
+    "rank": "10",
+    "name": "Unbreakable Line",
+    "text": "Block str. 10. Full block guaranteed regardless of attack value. Discard after use.",
+    "kind": "pip"
+  },
+  {
+    "id": "♠J",
+    "suit": "♠",
+    "rank": "J",
+    "name": "The Lieutenant",
+    "text": "Deploy a Pawn one square forward on the board (pre-staging) immediately. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♠Q",
+    "suit": "♠",
+    "rank": "Q",
+    "name": "The Strategist",
+    "text": "Draw 3 cards, keep 2, discard 1. Intelligence wins wars before they start. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♠K",
+    "suit": "♠",
+    "rank": "K",
+    "name": "The Warlord",
+    "text": "Double your next attack, OR gain Iron Resolve: immune to 1 capture in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♠A",
+    "suit": "♠",
+    "rank": "A",
+    "name": "The Wild Fate",
+    "text": "Declare any suit. Use as pip 1 or 14. Or hold as Last Stand: nullify 1 check in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♥J",
+    "suit": "♥",
+    "rank": "J",
+    "name": "The Lieutenant",
+    "text": "Deploy a Pawn one square forward on the board (pre-staging) immediately. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♥Q",
+    "suit": "♥",
+    "rank": "Q",
+    "name": "The Strategist",
+    "text": "Draw 3 cards, keep 2, discard 1. Intelligence wins wars before they start. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♥K",
+    "suit": "♥",
+    "rank": "K",
+    "name": "The Warlord",
+    "text": "Double your next attack, OR gain Iron Resolve: immune to 1 capture in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♥A",
+    "suit": "♥",
+    "rank": "A",
+    "name": "The Wild Fate",
+    "text": "Declare any suit. Use as pip 1 or 14. Or hold as Last Stand: nullify 1 check in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♦J",
+    "suit": "♦",
+    "rank": "J",
+    "name": "The Lieutenant",
+    "text": "Deploy a Pawn one square forward on the board (pre-staging) immediately. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♦Q",
+    "suit": "♦",
+    "rank": "Q",
+    "name": "The Strategist",
+    "text": "Draw 3 cards, keep 2, discard 1. Intelligence wins wars before they start. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♦K",
+    "suit": "♦",
+    "rank": "K",
+    "name": "The Warlord",
+    "text": "Double your next attack, OR gain Iron Resolve: immune to 1 capture in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♦A",
+    "suit": "♦",
+    "rank": "A",
+    "name": "The Wild Fate",
+    "text": "Declare any suit. Use as pip 1 or 14. Or hold as Last Stand: nullify 1 check in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♣J",
+    "suit": "♣",
+    "rank": "J",
+    "name": "The Lieutenant",
+    "text": "Deploy a Pawn one square forward on the board (pre-staging) immediately. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♣Q",
+    "suit": "♣",
+    "rank": "Q",
+    "name": "The Strategist",
+    "text": "Draw 3 cards, keep 2, discard 1. Intelligence wins wars before they start. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♣K",
+    "suit": "♣",
+    "rank": "K",
+    "name": "The Warlord",
+    "text": "Double your next attack, OR gain Iron Resolve: immune to 1 capture in Phase III. Works for any suit.",
+    "kind": "face"
+  },
+  {
+    "id": "♣A",
+    "suit": "♣",
+    "rank": "A",
+    "name": "The Wild Fate",
+    "text": "Declare any suit. Use as pip 1 or 14. Or hold as Last Stand: nullify 1 check in Phase III. Works for any suit.",
+    "kind": "face"
+  }
+];
+const $=id=>document.getElementById(id);
+let selected=new Set(),handSelected=new Set(),deck=[],hand=[],discard=[];
+function addUnique(list){const occupied=new Set([...deck,...hand,...discard].map(c=>c.id));let added=0;for(const c of list){if(occupied.has(c.id))continue;deck.push(c);occupied.add(c.id);added++}return added}
+function suitClass(s){return s==="♥"||s==="♦"?"red":"black"}
+function cardNode(c,button=true,zone="catalogue"){const el=document.createElement(button?"button":"div");el.className="playing-card "+suitClass(c.suit);if(button){const set=zone==="hand"?handSelected:selected;el.type="button";el.setAttribute("aria-pressed",String(set.has(c.id)));el.addEventListener("click",()=>{set.has(c.id)?set.delete(c.id):set.add(c.id);el.setAttribute("aria-pressed",String(set.has(c.id)));updateControls()})}const rank=document.createElement("span");rank.className="rank";rank.textContent=c.rank;const suit=document.createElement("span");suit.className="suit";suit.textContent=c.suit;const name=document.createElement("strong");name.textContent=c.name;const desc=document.createElement("span");desc.className="desc";desc.textContent=c.text;el.append(rank,suit,name,desc);return el}
+function updateControls(){const n=selected.size;$("addSelected").textContent="Add selected ("+n+")";$("addSelected").disabled=!n;$("removeSelected").disabled=!deck.some(c=>selected.has(c.id));$("clearSelection").disabled=!n;$("addFiltered").disabled=!filteredCards().some(c=>![...deck,...hand,...discard].some(x=>x.id===c.id));$("draw").disabled=!deck.length;$("shuffle").disabled=deck.length<2;$("discardSelected").disabled=!handSelected.size;$("returnDiscard").disabled=!discard.length;$("handHint").textContent=hand.length?"Select cards in your hand to discard.":"Draw a card to begin."}
+function render(){const list=filteredCards();$("catalogue").replaceChildren(...list.map(c=>cardNode(c)));$("catalogueCount").textContent=list.length+" cards";$("drawCount").textContent=deck.length;$("discardCount").textContent=discard.length;$("handCount").textContent=hand.length;$("hand").replaceChildren(...hand.map(c=>cardNode(c,true,"hand")));$("discard").replaceChildren(...discard.map(c=>cardNode(c,false)));updateControls()}
+function announce(s){$("status").textContent=s;if($("builder").open)$("builderStatus").textContent=s}
+function filteredCards(){const q=$("search").value.toLowerCase(),s=$("suit").value,k=$("kind").value;return cards.filter(c=>(!q||(c.name+" "+c.text+" "+c.rank).toLowerCase().includes(q))&&(!s||c.suit===s)&&(!k||c.kind===k))}
+$("search").addEventListener("input",render);$("suit").addEventListener("change",render);$("kind").addEventListener("change",render);
+$("addSelected").addEventListener("click",()=>{const add=cards.filter(c=>selected.has(c.id));if(!add.length)return announce("Select one or more cards first.");const count=addUnique(add);selected.clear();render();announce(count+" card(s) added; "+(add.length-count)+" already in play.")});
+$("addFiltered").addEventListener("click",()=>{const add=filteredCards();const count=addUnique(add);render();announce(count+" filtered card(s) added; "+(add.length-count)+" already in play.")});
+$("removeSelected").addEventListener("click",()=>{if(!selected.size)return announce("Select catalogue cards to remove from the draw pile.");const before=deck.length;deck=deck.filter(c=>!selected.has(c.id));const removed=before-deck.length;selected.clear();render();announce("Removed "+removed+" selected card(s) from the draw pile.")});
+function shuffleDeck(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}
+$("shuffle").addEventListener("click",()=>{shuffleDeck();render();announce("Draw pile shuffled locally.")});
+$("quickStart").addEventListener("click",()=>{if(deck.length||hand.length||discard.length){if(!confirm("Replace this test deck and clear your hand and discard pile?"))return}deck=[...cards];hand=[];discard=[];selected.clear();handSelected.clear();shuffleDeck();render();announce("Full 52-card deck loaded and shuffled. Draw a card to begin.");$("draw").focus()});
+$("openBuilder").addEventListener("click",()=>{$("builder").open=true;$("search").focus()});
+$("clearSelection").addEventListener("click",()=>{selected.clear();render();announce("Catalogue selection cleared.")});
+$("draw").addEventListener("click",()=>{if(!deck.length)return announce("Draw pile is empty.");hand.push(deck.pop());render();announce("Drew 1 card.")});
+$("discardSelected").addEventListener("click",()=>{if(!handSelected.size)return announce("Select one or more cards in your hand first.");const moved=hand.filter(c=>handSelected.has(c.id));hand=hand.filter(c=>!handSelected.has(c.id));discard.push(...moved);handSelected.clear();render();announce("Moved "+moved.length+" card(s) to discard.")});
+$("reset").addEventListener("click",()=>{if((deck.length||hand.length||discard.length)&&!confirm("Replace this test deck and clear the hand and discard?"))return;deck=[...cards];hand=[];discard=[];selected.clear();handSelected.clear();render();announce("Test deck reset to the 52-card reference.")});
+$("clearDeck").addEventListener("click",()=>{if((deck.length||hand.length||discard.length)&&!confirm("Clear the draw pile, hand and discard?"))return;deck=[];hand=[];discard=[];selected.clear();handSelected.clear();render();announce("Test deck cleared.")});
+$("returnDiscard").addEventListener("click",()=>{deck.push(...discard);discard=[];render();announce("Discard pile returned to draw pile. Shuffle if desired.")});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(t){tabs.forEach(x=>{x.setAttribute("aria-selected",String(x===t));x.tabIndex=x===t?0:-1});$("sealed").hidden=t.id!=="tab-sealed";$("violet").hidden=t.id!=="tab-violet"}tabs.forEach((t,i)=>{t.addEventListener("click",()=>selectTab(t));t.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();const n=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;tabs[n].focus();selectTab(tabs[n])})});selectTab(tabs[0]);render();
+</script></body></html>
