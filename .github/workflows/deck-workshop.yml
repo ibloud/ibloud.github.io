@@ -22,3 +22,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check workshop structure and source boundaries
         run: python3 test-workshop.py
+      - name: Test card conservation and keyboard interaction
+        run: node --test test-card-lab.cjs

@@ -139,3 +139,7 @@ The merge triggered GitHub Pages production workflow run [45042031561](https://g
 - https://ibloud.github.io/deck-workshop/card-lab.html
 
 No change was made to `decks.loptrlab.com`, DNS, Railway, the retired bots, or the preserved archive branch. No physical iPad/Safari/VoiceOver acceptance is claimed.
+
+### 12 December 2026 follow-up
+
+[PR #99](https://github.com/ibloud/ibloud.github.io/pull/99) merged in [c643399](https://github.com/ibloud/ibloud.github.io/commit/c643399690dffe7533ad34d314daad472ff96fb2) with card integrity and navigation repairs. Both routes above returned HTTP 200 with the expected Deck Workshop and Card Lab page titles. HTTP retrieval alone cannot confirm keyboard behavior, card conservation, deployed revision or physical device acceptance. The existing workshop tests cover structure and card handling separately.
