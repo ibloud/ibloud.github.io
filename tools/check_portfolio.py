@@ -7,16 +7,24 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import sys
+import json
+import re
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV_LABELS = ['Meet Dominique', 'Ecosystem', 'Research proposal', 'Collaborate', 'Provenance & AI']
-HOME_NAV_LABELS = ['Work', 'About', 'Contact', 'Ecosystem']
+HOME_NAV_LABELS = ['Work', 'About', 'Contact', 'Ecosystem', 'World Map']
+WORLD_NAV_LABELS = NAV_LABELS[:2] + ['World Map'] + NAV_LABELS[2:]
 
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.tags = []
+        self.in_head = False
+        self.head_titles = 0
+        self.descriptions = []
+        self.canonicals = []
         self.ids = []
         self.references = []
         self.stylesheets = []
@@ -28,6 +36,15 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         self.tags.append(tag)
+        if tag == 'head':
+            self.in_head = True
+        if self.in_head:
+            if tag == 'title':
+                self.head_titles += 1
+            if tag == 'meta' and attrs.get('name') == 'description':
+                self.descriptions.append(attrs.get('content', '').strip())
+            if tag == 'link' and attrs.get('rel') == 'canonical':
+                self.canonicals.append(attrs.get('href', ''))
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if 'style' in attrs:
@@ -44,6 +61,8 @@ class Page(HTMLParser):
                 self.references.append(attrs[key])
 
     def handle_endtag(self, tag):
+        if tag == 'head':
+            self.in_head = False
         if tag == 'nav':
             self.in_nav = False
         if tag == 'a':
@@ -63,21 +82,50 @@ def parse(path):
 def main():
     pages = {path: parse(path) for path in ROOT.rglob('*.html')}
     failures = []
+    sitemap_urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    if len(sitemap_urls) != len(set(sitemap_urls)):
+        failures.append('sitemap.xml: duplicate URLs')
     for path, page in pages.items():
         def require(condition, reason):
             if not condition:
                 failures.append(f'{path.relative_to(ROOT)}: {reason}')
 
         text = path.read_text()
-        expected_nav = HOME_NAV_LABELS if path == ROOT / 'index.html' else NAV_LABELS
+        relative = path.relative_to(ROOT).as_posix()
+        public_url = 'https://ibloud.github.io/' + relative.removesuffix('index.html')
+        require(page.head_titles == 1, 'expected one document title in head')
+        require(len(page.descriptions) == 1 and bool(page.descriptions[0]), 'expected one nonempty description')
+        require(len(page.canonicals) == 1 and page.canonicals[0].startswith('https://ibloud.github.io/'), 'expected one HTTPS portfolio canonical')
+        if page.canonicals == [public_url]:
+            require(public_url in sitemap_urls, 'self-canonical page missing from sitemap')
+            if public_url != 'https://ibloud.github.io/':
+                blocks = re.findall(r'<script type="application/ld\+json" id="site-breadcrumbs">(.*?)</script>', text, re.S)
+                require(len(blocks) == 1, 'expected one breadcrumb trail')
+                if len(blocks) == 1:
+                    try:
+                        trail = json.loads(blocks[0])
+                        items = trail['itemListElement']
+                        require(trail['@type'] == 'BreadcrumbList' and len(items) >= 2, 'invalid breadcrumb type or length')
+                        require([item['position'] for item in items] == list(range(1, len(items) + 1)), 'unordered breadcrumbs')
+                        require(all(item['name'].strip() and item['item'].startswith('https://ibloud.github.io/') for item in items), 'invalid breadcrumb label or URL')
+                        require(items[-1]['item'] == public_url, 'breadcrumb does not end at canonical page')
+                    except (ValueError, KeyError, TypeError, IndexError):
+                        require(False, 'invalid breadcrumb JSON')
+        expected_nav = HOME_NAV_LABELS if relative == 'index.html' else WORLD_NAV_LABELS if relative in ('ecosystem/index.html', 'sitemap/index.html') else NAV_LABELS
         require(all(page.tags.count(tag) == 1 for tag in ('main', 'h1')) and page.nav_labels == expected_nav, 'expected one primary navigation, main and h1')
         require(page.nav_labels == expected_nav, 'primary navigation labels differ')
         require(len(page.ids) == len(set(page.ids)), 'duplicate IDs')
         require(not page.inline_styles and 'style' not in page.tags, 'page-local CSS')
         require('tailwind' not in text.lower(), 'runtime Tailwind dependency')
-        require(len(page.stylesheets) == 1, 'expected one stylesheet')
-        if len(page.stylesheets) == 1:
-            require((path.parent / page.stylesheets[0]).resolve() == ROOT / 'assets/portfolio-foundation.css', 'wrong foundation stylesheet')
+        # The established 50 Ways pitch adds its own stylesheet after the foundation.
+        # Keep this precise exception; other pages still use one shared stylesheet.
+        pitch_pages = {'index.html', 'producer-pitch.html', 'treatment.html'}
+        is_pitch = path.parent == ROOT / 'ecosystem/projects/50-ways' and path.name in pitch_pages
+        expected_styles = [ROOT / 'assets/portfolio-foundation.css']
+        if is_pitch:
+            expected_styles.append(ROOT / 'assets/50-ways-pitch.css')
+        actual_styles = [(path.parent / unquote(urlsplit(href).path)).resolve() for href in page.stylesheets]
+        require(actual_styles == expected_styles, 'wrong stylesheet sequence')
         for reference in page.references:
             url = urlsplit(reference)
             if url.scheme or url.netloc:
@@ -92,7 +140,7 @@ def main():
     if failures:
         print('\n'.join(failures))
         return 1
-    print(f'PASS: {len(pages)} HTML pages; shared CSS/navigation, landmarks, IDs, local links and fragments.')
+    print(f'PASS: {len(pages)} HTML pages; shared CSS/navigation, landmarks, IDs, local links, fragments and SEO metadata.')
     return 0
 
 
