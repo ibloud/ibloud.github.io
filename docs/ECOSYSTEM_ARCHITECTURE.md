@@ -273,3 +273,15 @@ The proposal separates PIXIE's publishing and stewardship roles; Made Sick's vol
 **Current action: documentation and human comment only.** AT Protocol is not a PIXIE Release 1 dependency. No Relay, full AppView, public account hosting, or private-message federation is authorized by this map.
 
 **Human-governance gate remains LOCKED** until a proper, qualified second human administrator has actually been added to the relevant repository. Discussion, a profile, an invitation, automated checks, or this draft do not pass the gate. Local governance policies and destination canon authority continue to apply.
+
+## Deck Workshop implementation breadcrumb — 22 November 2026
+
+The portfolio repository now contains a standalone, local-first review workspace at [Deck Workshop](../deck-workshop/). It is a review surface, not a shared game runtime or replacement for either owning repository.
+
+- [Workshop overview](../deck-workshop/index.html) keeps Veiled Dominion and Violet's Revenge in separate review lanes, with independent browser-local notes and manual export.
+- [Card Lab](../deck-workshop/card-lab.html) exposes the archived 52-card reference for catalogue inspection and local deck-handling tests. This is a legacy Veiled Dominion / Sealed Deck reference only; it is not the current four-player rules engine.
+- Violet's Revenge remains a distinct horror game and separate card-game proposal. The Violet-themed 52-card artwork is not its card-game canon. No card list, turn flow, rules engine or terminal conditions have been inferred for it.
+- Source reconciliation and the preserved user-created [Deck Collection archive branch](https://github.com/ibloud/ibloud.github.io/tree/archive/sites-deck-collection-2026-11-17) are documented in the [workshop reconciliation record](../deck-workshop/docs/RECONCILIATION.md). The archive remains intact and is not a deployment source.
+- No Railway service, Discord bot, Roomy integration, API, multiplayer backend, custom domain or DNS change is part of this workspace.
+
+**Release evidence:** PR [#70](https://github.com/ibloud/ibloud.github.io/pull/70) was merged to main as [ecb0f0e](https://github.com/ibloud/ibloud.github.io/commit/ecb0f0eb096960a716108117c2e4c66d0df372db). The Deck Workshop-specific CI checks passed before merge. The GitHub Pages production workflow was triggered by the merge; its completion and live route acceptance are recorded separately and must not be inferred from the merge. Physical iPad/Safari/VoiceOver acceptance remains outstanding. See the [evidence ledger](DECK_PORTFOLIO_EVIDENCE.md) for the Pages result, subsequent #99 repair and route checks.
