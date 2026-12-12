@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV_LABELS = ['Meet Dominique', 'Ecosystem', 'Research proposal', 'Collaborate', 'Provenance & AI']
-HOME_NAV_LABELS = ['Work', 'About', 'Contact', 'Ecosystem']
+HOME_NAV_LABELS = ['Work', 'About', 'Contact', 'Ecosystem', 'World Map']
+WORLD_NAV_LABELS = NAV_LABELS[:2] + ['World Map'] + NAV_LABELS[2:]
 
 
 class Page(HTMLParser):
@@ -110,7 +111,7 @@ def main():
                         require(items[-1]['item'] == public_url, 'breadcrumb does not end at canonical page')
                     except (ValueError, KeyError, TypeError, IndexError):
                         require(False, 'invalid breadcrumb JSON')
-        expected_nav = HOME_NAV_LABELS if path == ROOT / 'index.html' else NAV_LABELS
+        expected_nav = HOME_NAV_LABELS if relative == 'index.html' else WORLD_NAV_LABELS if relative in ('ecosystem/index.html', 'sitemap/index.html') else NAV_LABELS
         require(all(page.tags.count(tag) == 1 for tag in ('main', 'h1')) and page.nav_labels == expected_nav, 'expected one primary navigation, main and h1')
         require(page.nav_labels == expected_nav, 'primary navigation labels differ')
         require(len(page.ids) == len(set(page.ids)), 'duplicate IDs')

@@ -18,6 +18,10 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   if(url.origin==='https://pixie.loptrlab.com' && url.pathname==='/assets/pixie-hero-proposal.png') {
    portraitRequests++;return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>'});
   }
+  // Approved static artwork is not a data-provider request; mock only this exact image.
+  if(url.origin==='https://loptr-lab.github.io' && url.pathname==='/pay-it-forward/wolfs-gambit/road-to-wembley.webp' && route.request().resourceType()==='image') {
+   return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1021"/>'});
+  }
   thirdParty++;
   if(url.hostname==='plc.directory') return route.fulfill({json:identity});
   if(url.hostname==='eurosky.social') {
@@ -34,6 +38,19 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   throw Error(`Unexpected request ${url}`);
  });
  await page.goto(BASE+'/ecosystem/');await page.waitForTimeout(200);assert.equal(thirdParty,0,'no data-provider requests before action');assert.equal(await page.locator('.public-test-pixie img').getAttribute('src'),'https://pixie.loptrlab.com/assets/pixie-hero-proposal.png','approved PIXIE portrait source');
+ assert.equal(await page.locator('.world-board').count(),0,'map no longer pushes ecosystem content down');
+ assert.equal(await page.locator('nav[aria-label="Main navigation"] a').filter({hasText:'World Map'}).getAttribute('href'),'../sitemap/');
+ const mapPage=await context.newPage();await mapPage.goto(BASE+'/sitemap/');
+ const map=mapPage.locator('#world-map');assert.equal(await map.locator('.world-zone').count(),6);assert.equal(await map.locator('a[href="https://ibloud.github.io/sewers-and-shadows-bot/#chapter"]').count(),1);
+ const mapLinks=map.locator('.world-zone a');await mapLinks.first().focus();assert.equal(await mapLinks.first().evaluate(el=>getComputedStyle(el).outlineStyle),'solid');await mapPage.keyboard.press('Tab');assert.ok(await mapLinks.nth(1).evaluate(el=>el===document.activeElement));
+ for(const width of [320,768,1024,1440]) for(const theme of ['dark','light']){
+  await mapPage.setViewportSize({width,height:1000});await mapPage.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+  const audit=await new AxeBuilder({page:mapPage}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  assert.deepEqual(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`map axe ${width}/${theme}`);
+  assert.ok(await mapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'map reflow');
+ }
+ await mapPage.setViewportSize({width:320,height:1000});await mapPage.evaluate(()=>document.documentElement.style.fontSize='200%');assert.ok(await mapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'map 200% text reflow');
+ await mapPage.close();
  const contributionCards=page.locator('#learn .card');
  assert.deepEqual(await contributionCards.locator('h3').allTextContents(),['Training','PIXIE Project Companion','PIXIE Codex','PIXIE Creator OS']);
  assert.equal(await contributionCards.nth(2).locator('a').getAttribute('href'),'https://codex.loptrlab.com/');
@@ -73,7 +90,7 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  await page.locator('#feedback-load').click();await page.waitForFunction(()=>!document.querySelector('#feedback-load').disabled);
  for(const width of [320,768,1024,1440]) for(const theme of ['dark','light']) {
   await page.setViewportSize({width,height:1000});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-  assert.equal(await page.locator('#learn .grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=768?2:1,`contribution columns at ${width}`);
+  assert.equal(await page.locator('#learn .eco-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width>=768?2:1,`contribution columns at ${width}`);
   const report=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   assert.deepEqual(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`axe ${width}/${theme}`);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}/${theme}`);results.push(`${width}/${theme}: axe and layout pass`);

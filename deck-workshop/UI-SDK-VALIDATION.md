@@ -31,3 +31,9 @@
 ## Current status
 
 The repository-side changes and static checks are implemented. The browser/device checklist remains **not run** until a Vercel preview or equivalent hosted review URL is available. Do not mark the integration accepted, merge it, or deploy it solely because static CI passes. Production and the preserved archive remain unchanged.
+
+### 12 December 2026 reconciliation
+
+The current main navigation, card conservation tests and shared portfolio stylesheet remain in place. In local Chromium, both a blocked CDN request and an ordinary load used the fallback. Both pages switched panels with End and Home at 320, 820 and 1440 CSS pixels without horizontal overflow. The pinned module URL returned HTTP 200 independently. The actual SDK path and assistive technology review remain open.
+
+With the pinned CDN modules retrieved and replayed locally, Chromium also used the SDK itself on both pages. Home and End changed panels at the same three widths without overflow. Live CDN delivery, physical devices and assistive technology still require review.
