@@ -43,3 +43,6 @@ assert "deck=[]" in lab, "builder should start with an empty selected deck"
 assert 'https://github.com/ibloud/violets-revenge/blob/main/docs/VIOLETS-REVENGE-CARD-DEMO-SCOPE.md' in lab
 assert "No canonical Violet card list" in lab
 print("PASS: two isolated game tabs and review stores; 52 unique source-backed Sealed Deck cards; card selection, deck building, shuffle, draw, hand selection, discard, reset and return-discard controls; Violet source boundary.")
+
+assert lab.index('id="table-title"') < lab.index('id="builder"') < lab.index('id="catalogue"'), "tabletop must precede catalogue"
+assert 'id="quickStart"' in lab and 'id="openBuilder"' in lab
