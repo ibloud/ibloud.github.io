@@ -26,6 +26,12 @@ Dim light surfaces three approximately five-point lightness steps: background #F
 
 Correction verification: research, collaboration and provenance rendered in browser frames at 390, 768, 1024 and 1366 CSS px. All 12 views had no document-level horizontal overflow; research and collaboration reading columns had equal left/right margins (within 0.02px). Heading tracking computed as normal. Confirmed three separate research metadata items, three semantic provenance definition headings and no card-styled provenance table cells. Desktop light rendering confirmed #D5CEDB background. Twelve light text/surface color pairs passed 4.5:1 (minimum 4.53:1). Static 24-page checks, JS syntax and whitespace checks pass. Browser engine: Chromium; these frame checks do not establish iPad Safari or VoiceOver acceptance.
 
+## Shared navigation continuity correction — 12 December 2026
+
+Owner-provided iPad Safari screenshot identified an orphaned final navigation link in the shared shell at tablet width. Preserve the current dark/violet/teal Material 3 palette, typography, labels, and the distinct identity of standalone products. At widths up to 64rem, place each navigation item in two of six grid tracks; at widths up to 43rem, use two equal columns. This creates three links per tablet row and two per phone row, with incomplete five-link rows centered. Keep the existing 48px minimum target size and focus styling. A local light-theme check also found that Deck Workshop's dark workspace color rule leaked into its otherwise light shared header; restore the shared text-color roles for that header only, leaving the workspace palette untouched. Static portfolio checks and the browser suite guard the responsive columns, balanced rows, and header contrast. This correction is limited to pages in `ibloud/ibloud.github.io` using the shared foundation; it does not homogenize separately owned product experiences.
+
+This is a review change only. GitHub Pages production remains unchanged until owner approval; local browser checks do not establish physical iPad/Safari/VoiceOver acceptance.
+
 ## Editorial redesign asset record — 6 November 2026
 
 The homepage uses static preview renders from Polyfork, selected for a coherent low-poly, maker-oriented visual language. Polyfork states that its free low-poly assets are commercially usable and that the free mesh files are CC BY 4.0; this redesign uses the hosted preview renders and links back to the source pages. No paid assets were purchased and no downloaded executable asset modules are run.

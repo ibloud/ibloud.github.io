@@ -85,6 +85,17 @@ def main():
     sitemap_urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     if len(sitemap_urls) != len(set(sitemap_urls)):
         failures.append('sitemap.xml: duplicate URLs')
+    foundation_css = (ROOT / 'assets/portfolio-foundation.css').read_text()
+    if not all(token in foundation_css for token in (
+        'display:grid;grid-template-columns:repeat(6,minmax(0,1fr))',
+        'grid-template-columns:repeat(2,minmax(0,1fr))',
+        '.ll-unified-nav a{grid-column:span 2;justify-content:center;text-align:center',
+        '.ll-unified-nav a:nth-child(4):nth-last-child(2){grid-column:2/span 2}',
+        '.ll-unified-nav a:nth-child(5):last-child{grid-column:4/span 2}',
+        '.ll-unified-nav a{grid-column:auto;font-size:.9rem',
+        ':root[data-theme="light"] body.ll-deck-workshop .ll-unified-nav a{color:var(--site-muted)}',
+    )):
+        failures.append('assets/portfolio-foundation.css: responsive shared navigation grid contract missing')
     for path, page in pages.items():
         def require(condition, reason):
             if not condition:
