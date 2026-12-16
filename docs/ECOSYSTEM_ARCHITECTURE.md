@@ -46,6 +46,12 @@ serving revision and physical-device acceptance were not verified by this invent
 | [Loptr-Lab/duet-solo-hackathon](https://github.com/Loptr-Lab/duet-solo-hackathon) — Two-player experimental Duet, static recovery, Weaver surface and Break This Build hub; these are distinct runtimes. | [AGENTS.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/AGENTS.md) | [README.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/README.md) · [CONTRIBUTING.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/CONTRIBUTING.md) | Pages workflow configures Break This Build; Railway demo is a dated documented destination, not freshly verified live here. |
 | [ibloud/duet_engine_architecture](https://github.com/ibloud/duet_engine_architecture) — Accessibility-first extraction/validation lab, not the production Duet build or four-player rules authority. | [AGENTS.md](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/AGENTS.md) | [README.md](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/README.md) · [LICENSE](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/LICENSE) | Pages workflow builds dist; current live publication and review URL unverified. |
 
+### Return to the Void and related research
+
+[ibloud/Paragon-Reborn](https://github.com/ibloud/Paragon-Reborn) owns the original game proposal, v1 fixtures and [MegaGrant material](https://ibloud.github.io/Paragon-Reborn/megagrant/). Its [project home](https://ibloud.github.io/Paragon-Reborn/) and proposal share a project sitemap advertised by the portfolio host. Keep review deployments out of discovery records.
+
+[Veiled Dominion](https://loptrlab.com/about.html#comparative-research) receives research separately from four-player canon. [Training](https://loptrlab.com/training/#tech-resources) owns optional reading. After review and release approval, sync the merged Training source through the engine repository’s existing publication script. The branded URL is canonical across both copies.
+
 ### Holds, conflicts and incomplete discovery
 
 - The complete Companion backend source handoff remains held under the existing
