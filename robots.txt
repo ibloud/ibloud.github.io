@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ibloud.github.io/sitemap.xml
+Sitemap: https://ibloud.github.io/Paragon-Reborn/sitemap.xml
