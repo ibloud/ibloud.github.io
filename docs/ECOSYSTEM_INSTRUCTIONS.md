@@ -130,3 +130,10 @@ Legal and rights information is educational, not professional advice or a determ
 of ownership, clearance, licensing, compliance or eligibility. Preserve source, date,
 asset, use and jurisdiction limits. Refer unresolved professional determinations to an
 appropriately qualified professional. Do not present AI assistance as independent review.
+
+
+### VoiceOver and tester handoff — owner direction, 17 December 2026
+
+Implement every user-facing feature for VoiceOver and other screen readers from the start. Use semantic controls with meaningful accessible names, roles and states; logical reading and focus order; keyboard operation; and announcements for important status and errors. Provide nonvisual access to information and actions essential to the feature. Treat accessibility defects in the implementation as code issues to fix, not as device-testing tasks.
+
+Physical iPad, Safari, VoiceOver and Files/provider acceptance is tester work after merge. Missing physical-device access by itself is not a merge blocker. Record those checks as unverified until testers report results, and do not claim device acceptance in advance. Existing code-level, functional, security, privacy, rights, consent and release requirements remain in force.
