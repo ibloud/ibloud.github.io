@@ -78,9 +78,14 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .footer .wrap,.portfolio-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}.footer .wrap p,.portfolio-footer p{flex-basis:100%;margin:0}
 .footer a,.ll-footer-links a,.portfolio-footer a{display:inline-flex;align-items:center;min-height:3rem}
 /* Reading pages keep equal left/right space. Panels share their text measure. */
-.ll-reading main,.ll-research main,.ll-collaborate main,.ll-provenance-ai-assisted-story-development main,.ll-ecosystem-ai-development-case-study main{width:min(calc(100% - 2 * var(--site-gutter)),76ch)}
+.ll-reading main,.ll-research main,.ll-provenance-ai-assisted-story-development main,.ll-ecosystem-ai-development-case-study main{width:min(calc(100% - 2 * var(--site-gutter)),76ch)}
 :is(.ll-reading,.ll-research,.ll-collaborate,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main p{max-width:none}
-:is(.ll-research,.ll-collaborate) main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.ll-research main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+/* Collaboration uses the shared page width; only narrative sections retain a reading measure. */
+.ll-collaborate main>.ll-collab-reading{max-width:76ch;margin-inline:auto}
+.ll-collaborate main{padding-bottom:8rem}
+html:has(body.ll-collaborate){scroll-padding-bottom:8rem}
+.ll-collaborate .ll-actions a,.ll-collaborate .ll-action-link{max-width:100%;min-width:0;overflow-wrap:anywhere}
 .ll-provenance main>section:first-child{max-width:76ch;margin-inline:auto}
 .ll-provenance main>section:first-child p{max-width:none}
 .ll-provenance .ll-panel p,.ll-provenance .ll-panel h2{max-width:none}
@@ -151,8 +156,9 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .public-test-results h4{margin-top:0;font-size:1.125rem}
 .public-test-results dl{font-size:.9rem}
 .public-record-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.ll-ecosystem .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
-.ll-ecosystem .pixie-launcher img{width:40px;height:40px}
+:is(.ll-ecosystem,.ll-collaborate) .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
+:is(.ll-ecosystem,.ll-collaborate) .pixie-launcher img{width:40px;height:40px}
+@media print{.ll-collaborate .pixie-launcher{display:none}}
 .ll-ecosystem .footer{padding-bottom:7rem}
 .ll-ecosystem :is(a,button,summary){scroll-margin-block:2rem 7rem}
 /* Keep existing card headings within narrow columns at enlarged text sizes. */

@@ -47,6 +47,43 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   assert.ok(Math.abs(actual.paragraph-actual.section)<2, 'body paragraph fills section at '+width);
   assert.equal(actual.overflow,false,'no document overflow at '+width);
  }
+ // Collaborate uses the same wide shell as the header, with separately measured prose.
+ const collab=await context.newPage();
+ const collabResponse=await collab.goto(BASE+'/collaborate/');
+ assert.ok(collabResponse.ok(),'Collaborate loads');
+ assert.deepEqual(await collab.locator('link[rel="stylesheet"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['../assets/portfolio-foundation.css']);
+ const launcher=collab.locator('.pixie-launcher');
+ assert.equal(await launcher.count(),1);
+ assert.equal(await launcher.getAttribute('href'),await page.locator('.pixie-launcher').getAttribute('href'));
+ assert.equal(await launcher.getAttribute('aria-label'),'Open PIXIE Project Companion');
+ assert.ok(await launcher.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),'PIXIE sigil loads');
+ assert.equal(await collab.locator('.ll-collab-path a').filter({hasText:'Open PIXIE Project Companion'}).getAttribute('href'),await launcher.getAttribute('href'));
+ for(const width of [320,390,768,1024,1440]){
+  await collab.setViewportSize({width,height:900});
+  const layout=await collab.evaluate(()=>{
+   const main=document.querySelector('main'),grid=document.querySelector('#collaboration-disciplines'),path=document.querySelector('.ll-collab-path'),intro=document.querySelector('.ll-collab-reading');
+   const w=e=>e.getBoundingClientRect().width;
+   return {main:w(main),header:w(document.querySelector('.ll-unified-inner')),grid:w(grid),path:w(path),intro:w(intro),columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  assert.ok(Math.abs(layout.main-layout.header)<2,'shared Collaborate shell '+width);
+  assert.ok(Math.abs(layout.grid-layout.main)<2&&Math.abs(layout.path-layout.main)<2,'functional panels use shell width '+width);
+  assert.equal(layout.columns,width>=1200?3:width>=768?2:1,'discipline columns '+width);
+  if(width===1440)assert.ok(layout.intro<layout.main,'intentional prose measure');
+  assert.equal(layout.overflow,false,'Collaborate no overflow '+width);
+  assert.ok(await launcher.isVisible(),'PIXIE visible '+width);
+  assert.ok(await launcher.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}),'PIXIE inside viewport '+width);
+  for(const theme of ['dark','light']){
+   await collab.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   await launcher.focus();
+   assert.equal(await launcher.evaluate(el=>getComputedStyle(el).outlineStyle),'solid','PIXIE keyboard focus');
+   const audit=await new AxeBuilder({page:collab}).include('main').include('.pixie-launcher').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   assert.deepEqual(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],'Collaborate axe '+width+'/'+theme);
+  }
+ }
+ await collab.setViewportSize({width:320,height:900});
+ await collab.evaluate(()=>document.documentElement.style.fontSize='200%');
+ assert.ok(await collab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Collaborate 200% text reflow');
+ await collab.close();
  assert.equal(await page.locator('.world-board').count(),0,'map no longer pushes ecosystem content down');
  assert.equal(await page.locator('nav[aria-label="Main navigation"] a').filter({hasText:'World Map'}).getAttribute('href'),'../sitemap/');
  const mapPage=await context.newPage();await mapPage.goto(BASE+'/sitemap/');
