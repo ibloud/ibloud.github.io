@@ -83,6 +83,13 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .ll-research main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
 /* Collaboration uses the shared page width; only narrative sections retain a reading measure. */
 .ll-collaborate main>.ll-collab-reading{max-width:76ch;margin-inline:auto}
+.ll-collab-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3.5rem)}
+.ll-collab-hero>*{min-width:0}
+.ll-collab-hero h1{font-size:clamp(2.25rem,4.5vw,4.5rem);line-height:1.12;letter-spacing:normal}
+.ll-collab-hero-art{width:100%;margin:0;justify-self:center;max-width:32rem}
+.ll-collab-hero-art img{display:block;width:100%;height:auto;object-fit:contain;border-radius:var(--site-radius)}
+.ll-collab-hero-art figcaption{margin-top:.75rem;color:var(--site-muted);font-size:1rem}
+@media(min-width:48rem){.ll-collab-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ll-collaborate main{padding-bottom:8rem}
 html:has(body.ll-collaborate){scroll-padding-bottom:8rem}
 .ll-collaborate .ll-actions a,.ll-collaborate .ll-action-link{max-width:100%;min-width:0;overflow-wrap:anywhere}
@@ -341,7 +348,7 @@ body.ll-card-lab{color-scheme:dark;--bg:#101014;--panel:#1b1a22;--line:#44404c;-
 @media(forced-colors:active){.ll-ecosystem-directory .eco-path{border:1px solid CanvasText}}
 
 /* Homepage editorial refinement: reuse the existing Fraunces display face and project artwork. */
-.ll-index main{width:min(calc(100% - 2 * var(--site-gutter)),76rem);padding-block:0 4rem}
+.ll-index main{width:min(calc(100% - 2 * var(--site-gutter)),var(--site-max));padding-block:0 4rem}
 .ll-index .portfolio-header__inner{width:min(calc(100% - 2 * var(--site-gutter)),76rem);gap:.75rem 1.5rem;min-height:5rem}
 .ll-index .portfolio-header nav{gap:.25rem 1.1rem}
 .ll-index .portfolio-header nav a{display:inline-flex;align-items:center;min-height:3rem;padding:.35rem 0}
