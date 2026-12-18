@@ -55,7 +55,7 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  assert.ok(collabResponse.ok(),'Collaborate loads');
  const homepage=await context.newPage();
  await homepage.route('https://**/*',route=>route.abort());
- await homepage.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+ await homepage.goto(BASE+'/',{waitUntil:'load'});
  const navLinks=pg=>pg.locator('nav[aria-label="Main navigation"] a').evaluateAll(links=>links.map(a=>[a.textContent.trim(),new URL(a.href).pathname]));
  assert.deepEqual(await navLinks(homepage),await navLinks(collab),'same primary nav on home and Collaborate');
  assert.deepEqual(await navLinks(collab),await navLinks(page),'same primary nav as Ecosystem');
@@ -65,9 +65,23 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  const heroImage=collab.locator('.ll-collab-hero-art img');
  assert.equal(await heroImage.getAttribute('src'),await page.locator('.public-test-pixie img').getAttribute('src'));
  assert.ok(await heroImage.evaluate(img=>img.complete&&img.naturalWidth>0),'PIXIE hero fixture loads');
- for(const width of [390,768,1024,1440]){
+ const homePixie=homepage.getByRole('link',{name:'Open PIXIE Project Companion',exact:true});
+ assert.equal(await homePixie.count(),1,'exactly one accessible homepage launcher');
+ assert.equal(await homePixie.getAttribute('href'),await collab.locator('.pixie-launcher').getAttribute('href'));
+ assert.equal(await homePixie.locator('img').getAttribute('src'),'assets/pixie-companion-sigil.png');
+ assert.ok(await homePixie.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),'homepage PIXIE sigil loads');
+ for(const width of [320,390,768,1024,1440]){
   await homepage.setViewportSize({width,height:900});
   assert.ok(await homepage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'homepage no overflow '+width);
+  for(const theme of ['dark','light']){
+   await homepage.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   await homePixie.focus();
+   assert.equal(await homePixie.evaluate(el=>getComputedStyle(el).outlineStyle),'solid','homepage PIXIE focus');
+   const placement=await homePixie.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {fixed:s.position==='fixed',inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,nearBottomRight:innerWidth-r.right<=32&&innerHeight-r.bottom<=32,tappable:r.width>=48&&r.height>=48};});
+   assert.ok(Object.values(placement).every(Boolean),'homepage PIXIE persistent accessible placement '+width+'/'+theme);
+   const audit=await new AxeBuilder({page:homepage}).include('.pixie-launcher').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   assert.deepEqual(audit.violations.map(v=>v.id),[],'homepage PIXIE axe '+width+'/'+theme);
+  }
  }
  await homepage.close();
  assert.deepEqual(await collab.locator('link[rel="stylesheet"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['../assets/portfolio-foundation.css']);

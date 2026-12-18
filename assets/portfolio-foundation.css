@@ -91,7 +91,8 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .ll-collab-hero-art figcaption{margin-top:.75rem;color:var(--site-muted);font-size:1rem}
 @media(min-width:48rem){.ll-collab-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ll-collaborate main{padding-bottom:8rem}
-html:has(body.ll-collaborate){scroll-padding-bottom:8rem}
+html:has(body:is(.ll-index,.ll-collaborate)){scroll-padding-bottom:8rem}
+.ll-index .portfolio-footer{padding-bottom:calc(8rem + env(safe-area-inset-bottom,0px))}
 .ll-collaborate .ll-actions a,.ll-collaborate .ll-action-link{max-width:100%;min-width:0;overflow-wrap:anywhere}
 .ll-provenance main>section:first-child{max-width:76ch;margin-inline:auto}
 .ll-provenance main>section:first-child p{max-width:none}
@@ -163,9 +164,9 @@ html:has(body.ll-collaborate){scroll-padding-bottom:8rem}
 .public-test-results h4{margin-top:0;font-size:1.125rem}
 .public-test-results dl{font-size:.9rem}
 .public-record-text{white-space:pre-wrap;overflow-wrap:anywhere}
-:is(.ll-ecosystem,.ll-collaborate) .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
-:is(.ll-ecosystem,.ll-collaborate) .pixie-launcher img{width:40px;height:40px}
-@media print{.ll-collaborate .pixie-launcher{display:none}}
+:is(.ll-index,.ll-ecosystem,.ll-collaborate) .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
+:is(.ll-index,.ll-ecosystem,.ll-collaborate) .pixie-launcher img{width:40px;height:40px}
+@media print{:is(.ll-index,.ll-collaborate) .pixie-launcher{display:none}.ll-index .portfolio-footer{padding-bottom:2rem}}
 .ll-ecosystem .footer{padding-bottom:7rem}
 .ll-ecosystem :is(a,button,summary){scroll-margin-block:2rem 7rem}
 /* Keep existing card headings within narrow columns at enlarged text sizes. */
