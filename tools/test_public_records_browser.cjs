@@ -47,6 +47,78 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   assert.ok(Math.abs(actual.paragraph-actual.section)<2, 'body paragraph fills section at '+width);
   assert.equal(actual.overflow,false,'no document overflow at '+width);
  }
+ // Collaborate uses the same wide shell as the header, with separately measured prose.
+ const collab=await context.newPage();
+ // Fixture only: production uses the same approved portrait as the ecosystem.
+ await collab.route('https://pixie.loptrlab.com/assets/pixie-hero-proposal.png',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254"/>'}));
+ const collabResponse=await collab.goto(BASE+'/collaborate/');
+ assert.ok(collabResponse.ok(),'Collaborate loads');
+ const homepage=await context.newPage();
+ await homepage.route('https://**/*',route=>route.abort());
+ await homepage.goto(BASE+'/',{waitUntil:'load'});
+ const navLinks=pg=>pg.locator('nav[aria-label="Main navigation"] a').evaluateAll(links=>links.map(a=>[a.textContent.trim(),new URL(a.href).pathname]));
+ assert.deepEqual(await navLinks(homepage),await navLinks(collab),'same primary nav on home and Collaborate');
+ assert.deepEqual(await navLinks(collab),await navLinks(page),'same primary nav as Ecosystem');
+ assert.equal(await homepage.locator('nav [aria-current="page"]').innerText(),'Meet Dominique');
+ assert.equal(await collab.locator('nav [aria-current="page"]').innerText(),'Collaborate');
+ assert.equal(await homepage.locator('.theme-toggle').count(),1);
+ const heroImage=collab.locator('.ll-collab-hero-art img');
+ assert.equal(await heroImage.getAttribute('src'),await page.locator('.public-test-pixie img').getAttribute('src'));
+ assert.ok(await heroImage.evaluate(img=>img.complete&&img.naturalWidth>0),'PIXIE hero fixture loads');
+ const homePixie=homepage.getByRole('link',{name:'Open PIXIE Project Companion',exact:true});
+ assert.equal(await homePixie.count(),1,'exactly one accessible homepage launcher');
+ assert.equal(await homePixie.getAttribute('href'),await collab.locator('.pixie-launcher').getAttribute('href'));
+ assert.equal(await homePixie.locator('img').getAttribute('src'),'assets/pixie-companion-sigil.png');
+ assert.ok(await homePixie.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),'homepage PIXIE sigil loads');
+ for(const width of [320,390,768,1024,1440]){
+  await homepage.setViewportSize({width,height:900});
+  assert.ok(await homepage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'homepage no overflow '+width);
+  for(const theme of ['dark','light']){
+   await homepage.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   await homePixie.focus();
+   assert.equal(await homePixie.evaluate(el=>getComputedStyle(el).outlineStyle),'solid','homepage PIXIE focus');
+   const placement=await homePixie.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {fixed:s.position==='fixed',inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,nearBottomRight:innerWidth-r.right<=32&&innerHeight-r.bottom<=32,tappable:r.width>=48&&r.height>=48};});
+   assert.ok(Object.values(placement).every(Boolean),'homepage PIXIE persistent accessible placement '+width+'/'+theme);
+   const audit=await new AxeBuilder({page:homepage}).include('.pixie-launcher').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   assert.deepEqual(audit.violations.map(v=>v.id),[],'homepage PIXIE axe '+width+'/'+theme);
+  }
+ }
+ await homepage.close();
+ assert.deepEqual(await collab.locator('link[rel="stylesheet"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['../assets/portfolio-foundation.css']);
+ const launcher=collab.locator('.pixie-launcher');
+ assert.equal(await launcher.count(),1);
+ assert.equal(await launcher.getAttribute('href'),await page.locator('.pixie-launcher').getAttribute('href'));
+ assert.equal(await launcher.getAttribute('aria-label'),'Open PIXIE Project Companion');
+ assert.ok(await launcher.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0),'PIXIE sigil loads');
+ assert.equal(await collab.locator('.ll-collab-path a').filter({hasText:'Open PIXIE Project Companion'}).getAttribute('href'),await launcher.getAttribute('href'));
+ for(const width of [320,390,768,1024,1440]){
+  await collab.setViewportSize({width,height:900});
+  const layout=await collab.evaluate(()=>{
+   const main=document.querySelector('main'),grid=document.querySelector('#collaboration-disciplines'),path=document.querySelector('.ll-collab-path'),intro=document.querySelector('.ll-collab-reading');
+   const w=e=>e.getBoundingClientRect().width;
+   return {main:w(main),header:w(document.querySelector('.ll-unified-inner')),grid:w(grid),path:w(path),intro:w(intro),columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  assert.ok(Math.abs(layout.main-layout.header)<2,'shared Collaborate shell '+width);
+  assert.ok(Math.abs(layout.grid-layout.main)<2&&Math.abs(layout.path-layout.main)<2,'functional panels use shell width '+width);
+  assert.equal(layout.columns,width>=1200?3:width>=768?2:1,'discipline columns '+width);
+  const hero=await collab.locator('.ll-collab-hero').evaluate(el=>{const copy=el.querySelector('.ll-collab-hero-copy').getBoundingClientRect(),art=el.querySelector('figure').getBoundingClientRect();return {right:art.left>=copy.right-1,below:art.top>=copy.bottom-1}});
+  assert.ok(width>=768?hero.right:hero.below,'PIXIE hero responsive placement '+width);
+  if(width===1440)assert.ok(layout.intro<layout.main,'intentional prose measure');
+  assert.equal(layout.overflow,false,'Collaborate no overflow '+width);
+  assert.ok(await launcher.isVisible(),'PIXIE visible '+width);
+  assert.ok(await launcher.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}),'PIXIE inside viewport '+width);
+  for(const theme of ['dark','light']){
+   await collab.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   await launcher.focus();
+   assert.equal(await launcher.evaluate(el=>getComputedStyle(el).outlineStyle),'solid','PIXIE keyboard focus');
+   const audit=await new AxeBuilder({page:collab}).include('main').include('.pixie-launcher').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   assert.deepEqual(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],'Collaborate axe '+width+'/'+theme);
+  }
+ }
+ await collab.setViewportSize({width:320,height:900});
+ await collab.evaluate(()=>document.documentElement.style.fontSize='200%');
+ assert.ok(await collab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Collaborate 200% text reflow');
+ await collab.close();
  assert.equal(await page.locator('.world-board').count(),0,'map no longer pushes ecosystem content down');
  assert.equal(await page.locator('nav[aria-label="Main navigation"] a').filter({hasText:'World Map'}).getAttribute('href'),'../sitemap/');
  const mapPage=await context.newPage();await mapPage.goto(BASE+'/sitemap/');
