@@ -82,14 +82,17 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  for(const width of [320,768,1024,1440]){
   await provenancePage.setViewportSize({width,height:900});
   const layout=await provenancePage.locator('#music-production-cost .ll-production-example').evaluate(el=>{
-   const body=el.querySelector('.ll-production-example-copy');const art=el.querySelector('figure');const image=art.querySelector('img');
+   const [intro,body,evidence]=el.querySelectorAll(':scope > p');const art=el.querySelector('figure');const image=art.querySelector('img');
    const b=body.getBoundingClientRect();const a=art.getBoundingClientRect();const i=image.getBoundingClientRect();
-   return {columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,
-    below:a.top>=b.bottom-1,right:a.left>=b.right-1,copy:b.width,available:el.clientWidth,
+   const first=el.getBoundingClientRect();const e=evidence.getBoundingClientRect();
+   const range=document.createRange();range.selectNodeContents(evidence.querySelector('strong'));const line=range.getBoundingClientRect();
+   return {below:a.top>=intro.getBoundingClientRect().bottom-1&&b.top>=a.bottom-1,
+    right:a.left>first.left+first.width/2&&line.right<=a.left&&e.top<a.bottom,
+    adjacent:e.top>=b.bottom-1&&e.top-b.bottom<=32,copy:b.width,available:el.clientWidth,
     square:Math.abs(i.width-i.height)<2&&image.naturalWidth===1254&&image.naturalHeight===1254,
     full:getComputedStyle(image).objectFit==='contain',overflow:document.documentElement.scrollWidth>innerWidth};
   });
-  assert.equal(layout.columns,width===1440?2:1,'provenance layout columns '+width);
+  assert.ok(layout.adjacent,'evidence follows the preceding paragraph without a figure-sized gap '+width);
   assert.ok(width===1440?layout.right:layout.below&&Math.abs(layout.copy-layout.available)<2,'provenance picture placement and tablet copy width '+width);
   assert.ok(layout.square&&layout.full&&!layout.overflow,'uncropped cover without horizontal overflow '+width);
  }
