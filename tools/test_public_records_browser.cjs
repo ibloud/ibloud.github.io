@@ -61,6 +61,39 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  assert.deepEqual(await navLinks(collab),await navLinks(page),'same primary nav as Ecosystem');
  assert.equal(await homepage.locator('nav [aria-current="page"]').innerText(),'Meet Dominique');
  assert.equal(await collab.locator('nav [aria-current="page"]').innerText(),'Collaborate');
+
+ // Research and provenance share the homepage destinations. The approved full cover
+ // loads without cropping; tablet prose is no longer constrained by the image.
+ const researchPage=await context.newPage();
+ const provenancePage=await context.newPage();
+ for(const entry of [[researchPage,'/research/','Research proposal'],[provenancePage,'/provenance/','Provenance & AI']]){
+  const [pg,path,current]=entry;
+  await pg.route('https://**/*',route=>route.abort());
+  if(path==='/provenance/') await pg.route('https://images.squarespace-cdn.com/content/v1/69d3e5e9fada8c60edd68c32/1797858087748-FI110OR9AU0NUQ8RIU8F/exec-027d56dc-9fee-414e-ae22-60ecc655fc52.png',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254"/>'}));
+  assert.ok((await pg.goto(BASE+path)).ok(),path+' loads');
+  assert.deepEqual(await navLinks(pg),await navLinks(homepage),path+' primary navigation matches homepage');
+  assert.equal(await pg.locator('nav[aria-label="Main navigation"] [aria-current="page"]').innerText(),current);
+ }
+ const apparel=provenancePage.locator('#music-production-cost img[src*="exec-027d56dc"]');
+ await apparel.scrollIntoViewIfNeeded();
+ await apparel.evaluate(img=>img.decode());
+ assert.match(await apparel.getAttribute('alt'),/Full-length Outrider.*field hockey stick/);
+ assert.match(await provenancePage.locator('#music-production-cost figcaption').innerText(),/not a physical sample or production approval/);
+ for(const width of [320,768,1024,1440]){
+  await provenancePage.setViewportSize({width,height:900});
+  const layout=await provenancePage.locator('#music-production-cost .ll-production-example').evaluate(el=>{
+   const body=el.querySelector('.ll-production-example-copy');const art=el.querySelector('figure');const image=art.querySelector('img');
+   const b=body.getBoundingClientRect();const a=art.getBoundingClientRect();const i=image.getBoundingClientRect();
+   return {columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,
+    below:a.top>=b.bottom-1,right:a.left>=b.right-1,copy:b.width,available:el.clientWidth,
+    square:Math.abs(i.width-i.height)<2&&image.naturalWidth===1254&&image.naturalHeight===1254,
+    full:getComputedStyle(image).objectFit==='contain',overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  assert.equal(layout.columns,width===1440?2:1,'provenance layout columns '+width);
+  assert.ok(width===1440?layout.right:layout.below&&Math.abs(layout.copy-layout.available)<2,'provenance picture placement and tablet copy width '+width);
+  assert.ok(layout.square&&layout.full&&!layout.overflow,'uncropped cover without horizontal overflow '+width);
+ }
+ await researchPage.close();await provenancePage.close();
  assert.equal(await homepage.locator('.theme-toggle').count(),1);
  const heroImage=collab.locator('.ll-collab-hero-art img');
  assert.equal(await heroImage.getAttribute('src'),await page.locator('.public-test-pixie img').getAttribute('src'));
