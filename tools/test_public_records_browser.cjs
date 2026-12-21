@@ -171,8 +171,17 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  assert.equal(await page.locator('.world-board').count(),0,'map no longer pushes ecosystem content down');
  assert.equal(await page.locator('nav[aria-label="Main navigation"] a').filter({hasText:'World Map'}).getAttribute('href'),'../sitemap/');
  const mapPage=await context.newPage();await mapPage.goto(BASE+'/sitemap/');
- const map=mapPage.locator('#world-map');assert.equal(await map.locator('.world-zone').count(),6);assert.equal(await map.locator('a[href="https://ibloud.github.io/sewers-and-shadows-bot/#chapter"]').count(),1);
- const mapLinks=map.locator('.world-zone a');await mapLinks.first().focus();assert.equal(await mapLinks.first().evaluate(el=>getComputedStyle(el).outlineStyle),'solid');await mapPage.keyboard.press('Tab');assert.ok(await mapLinks.nth(1).evaluate(el=>el===document.activeElement));
+ const map=mapPage.locator('#world-map');assert.equal(await map.locator('.rail-route').count(),6);assert.equal(await map.locator('a[href="https://ibloud.github.io/sewers-and-shadows-bot/#chapter"]').count(),1);
+ assert.equal(await map.locator('.rail-stop').count(),36);
+ assert.equal(await map.locator('#the-way-back a').getAttribute('href'),'https://loptrlab.com/play/the-way-back/');
+ assert.match(await map.locator('#the-way-back .rail-stage').textContent(),/Public playtest/);
+ assert.equal(await mapPage.locator('link[rel="stylesheet"]').count(),1);
+ assert.equal(await mapPage.locator('.pixie-launcher').count(),1);
+ const fullIndex=mapPage.getByText('Browse all indexed pages',{exact:true});
+ await fullIndex.focus();await mapPage.keyboard.press('Enter');
+ assert.ok(await fullIndex.evaluate(el=>el.parentElement.open),'full index keyboard disclosure');
+ await mapPage.keyboard.press('Enter');
+ const mapLinks=map.locator('.rail-stop a');await mapLinks.first().focus();assert.equal(await mapLinks.first().evaluate(el=>getComputedStyle(el).outlineStyle),'solid');await mapPage.keyboard.press('Tab');assert.ok(await mapLinks.nth(1).evaluate(el=>el===document.activeElement));
  for(const width of [320,768,1024,1440]) for(const theme of ['dark','light']){
   await mapPage.setViewportSize({width,height:1000});await mapPage.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   const audit=await new AxeBuilder({page:mapPage}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
