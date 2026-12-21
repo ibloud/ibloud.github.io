@@ -216,12 +216,15 @@ body.story-pitch{--site-bg:var(--md-sys-color-surface);--site-header:var(--md-sy
 :is(.story-pitch,.ll-ecosystem-projects-violets-revenge) footer{padding-bottom:max(7rem,env(safe-area-inset-bottom))}
 @media print{:is(.story-pitch,.ll-ecosystem-projects-violets-revenge) .pixie-launcher{display:none}}
 
-/* Production case-study illustration uses the available reading-side space. */
-.ll-production-example{display:grid;grid-template-columns:minmax(0,2fr) minmax(15rem,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
-.ll-production-example-art{margin:0;padding-top:1rem}
-.ll-production-example-art img{display:block;width:100%;height:auto;max-width:30rem;margin-inline:auto}
-.ll-production-example-art figcaption{margin-top:.75rem;font-size:.9rem}
-@media(max-width:50rem){.ll-production-example{grid-template-columns:minmax(0,1fr)}.ll-production-example-art{padding-top:0}}
+/* Keep the assessment prose on one reading measure; pair only the release decision with its concept. */
+#music-production-cost .ll-production-context{margin-block:1.65rem 0}
+#music-production-cost .ll-production-context h3,#music-production-cost .ll-production-example-copy h3{margin-block-start:0}
+#music-production-cost .ll-production-context p,#music-production-cost .ll-production-example-copy p{max-width:none}
+#music-production-cost .ll-production-example{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,2.8vw,2.5rem);align-items:start;margin-block:1.65rem 2rem;padding-block-start:1.5rem;border-block-start:1px solid var(--site-border)}
+#music-production-cost .ll-production-example-art{width:min(100%,33rem);margin:0 auto;min-width:0}
+#music-production-cost .ll-production-example-art img{display:block;width:100%;height:auto;object-fit:contain;border-radius:.75rem}
+#music-production-cost .ll-production-example-art figcaption{margin-block-start:.65rem;font-size:.95rem;line-height:1.45;color:var(--site-muted)}
+@media(min-width:72rem){#music-production-cost .ll-production-example{grid-template-columns:minmax(0,1fr) minmax(17rem,23rem)}#music-production-cost .ll-production-example-art{width:100%}}
 
 /* Death’s Daughter manuscript preview. Project-only additions to the shared sheet. */
 .dd-manuscript .dd-art-frame{position:relative;line-height:0}.dd-manuscript .dd-art-frame>img{width:100%;height:auto;display:block}.dd-manuscript .dd-portrait{padding:0;overflow:hidden}.dd-manuscript .dd-portrait figcaption,.dd-manuscript .dd-portrait button{margin:1rem}.dd-halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#efc56b;stroke-width:3;mix-blend-mode:screen}.dd-halo g{animation:dd-breathe 7s ease-in-out infinite;transform-origin:710px 265px}.dd-paused .dd-halo g{animation-play-state:paused}@keyframes dd-breathe{0%,100%{opacity:.2}50%{opacity:.85}}
