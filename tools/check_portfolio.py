@@ -123,14 +123,18 @@ def main():
                         require(items[-1]['item'] == public_url, 'breadcrumb does not end at canonical page')
                     except (ValueError, KeyError, TypeError, IndexError):
                         require(False, 'invalid breadcrumb JSON')
-        expected_nav = WORLD_NAV_LABELS if relative in ('index.html', 'collaborate/index.html', 'ecosystem/index.html', 'research/index.html', 'sitemap/index.html') else NAV_LABELS
+        expected_nav = WORLD_NAV_LABELS if relative in ('index.html', 'collaborate/index.html', 'ecosystem/index.html', 'research/index.html', 'provenance/index.html', 'sitemap/index.html') else NAV_LABELS
         require(all(page.tags.count(tag) == 1 for tag in ('main', 'h1')) and page.nav_labels == expected_nav, 'expected one primary navigation, main and h1')
         require(page.nav_labels == expected_nav, 'primary navigation labels differ')
-        if relative == 'research/index.html':
+        if relative in ('research/index.html', 'provenance/index.html'):
             home = pages[ROOT / 'index.html']
-            require(page.nav_labels == home.nav_labels, 'research navigation differs from the homepage')
-            require(page.nav_targets[2:4] == [('../sitemap/', None), ('./', 'page')],
-                    'research navigation must link to World Map and mark Research proposal as current')
+            require(page.nav_labels == home.nav_labels, 'primary navigation differs from the homepage')
+            require(len(page.nav_targets) > 2 and page.nav_targets[2] == ('../sitemap/', None),
+                    'primary navigation must link to World Map in the homepage position')
+            current = [label for label, (href, state) in zip(page.nav_labels, page.nav_targets)
+                       if state == 'page' and href == './']
+            require(current == (['Research proposal'] if relative.startswith('research/') else ['Provenance & AI']),
+                    'primary navigation must identify the current page')
         require(len(page.ids) == len(set(page.ids)), 'duplicate IDs')
         require(not page.inline_styles and 'style' not in page.tags, 'page-local CSS')
         require('tailwind' not in text.lower(), 'runtime Tailwind dependency')
