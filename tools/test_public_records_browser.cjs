@@ -96,6 +96,19 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   assert.ok(width===1440?layout.right:layout.below&&Math.abs(layout.copy-layout.available)<2,'provenance picture placement and tablet copy width '+width);
   assert.ok(layout.square&&layout.full&&!layout.overflow,'uncropped cover without horizontal overflow '+width);
  }
+ // Research uses the shared shell without forcing every grid and report into prose width.
+ for(const width of [320,768,1024,1440]){
+  await researchPage.setViewportSize({width,height:900});
+  await homepage.setViewportSize({width,height:900});
+  const homeShell=await homepage.locator('main').evaluate(el=>el.getBoundingClientRect().width);
+  const r=await researchPage.locator('main').evaluate(el=>{
+   const box=el.getBoundingClientRect();const section=el.querySelector('#practice');
+   const prose=section.querySelector('p').getBoundingClientRect();const panel=el.querySelector('#living-dissertation').getBoundingClientRect();const grid=el.querySelector('.ll-grid-2').getBoundingClientRect();
+   return {main:box.width,x:box.left,section:section.getBoundingClientRect().width,prose:prose.width,proseX:prose.left,panel:panel.width,grid:grid.width,overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  assert.ok(Math.abs(r.main-homeShell)<2&&Math.abs(r.section-r.main)<2&&Math.abs(r.panel-r.main)<2&&Math.abs(r.grid-r.main)<2,'Research shell, panel and grid match homepage width at '+width);
+  assert.ok(!r.overflow&&Math.abs(r.proseX-r.x)<2&&r.prose<=r.section&&(width!==1440||r.prose<r.section*.8),'Research long prose stays readable and left-aligned at '+width);
+ }
  await researchPage.close();await provenancePage.close();
  assert.equal(await homepage.locator('.theme-toggle').count(),1);
  const heroImage=collab.locator('.ll-collab-hero-art img');

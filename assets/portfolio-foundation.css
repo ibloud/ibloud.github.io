@@ -78,9 +78,9 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .footer .wrap,.portfolio-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}.footer .wrap p,.portfolio-footer p{flex-basis:100%;margin:0}
 .footer a,.ll-footer-links a,.portfolio-footer a{display:inline-flex;align-items:center;min-height:3rem}
 /* Reading pages keep equal left/right space. Panels share their text measure. */
-.ll-reading main,.ll-research main,.ll-provenance-ai-assisted-story-development main,.ll-ecosystem-ai-development-case-study main{width:min(calc(100% - 2 * var(--site-gutter)),76ch)}
+.ll-reading main,.ll-provenance-ai-assisted-story-development main,.ll-ecosystem-ai-development-case-study main{width:min(calc(100% - 2 * var(--site-gutter)),76ch)}
 :is(.ll-reading,.ll-research,.ll-collaborate,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main p{max-width:none}
-.ll-research main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.ll-research main>section>:is(p,ul,ol,blockquote){max-width:76ch}.ll-research main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
 /* Collaboration uses the shared page width; only narrative sections retain a reading measure. */
 .ll-collaborate main>.ll-collab-reading{max-width:76ch;margin-inline:auto}
 .ll-collab-hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3.5rem)}
