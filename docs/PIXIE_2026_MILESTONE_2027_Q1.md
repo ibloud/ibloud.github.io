@@ -1,6 +1,6 @@
 # PIXIE year-end 2026 milestone and Q1 2027 operating strategy
 
-**Status:** proposal for owner review; not an approved release, funded offer, grant application, or external partnership.  
+**Status:** historical planning proposal retained for provenance; not an approved current operating plan, release, funded offer, grant application, or external partnership. The integration and implementation record remains [PIXIE consolidation](PIXIE_CONSOLIDATION.md).  
 **Recorded:** 15 November 2026  
 **Authority:** [Ecosystem architecture](ECOSYSTEM_ARCHITECTURE.md), [PIXIE consolidation release](PIXIE_CONSOLIDATION.md), [Loptr Lab mission](../MISSION.md).
 
@@ -21,7 +21,7 @@ The worked example is a teenager with limited resources who wants to repurpose a
 - **Ecosystem hub:** authoritative navigation and public project status.
 - **50 Ways:** rights, contribution and professional learning where relevant.
 
-Respect each repository's AGENTS.md and open assignments. In Holdings, reconcile open PR #65 before making new onboarding changes; privacy PR #60 is separate and must not be folded into this work. Preserve the persistent approved PIXIE launcher, brand guidelines, one stylesheet, and existing production destinations.
+Respect each repository's AGENTS.md and open assignments. The original proposal referred to Holdings PRs #65 and #60; retain their independently scoped decisions and check their current status before any further work. Preserve the persistent approved PIXIE launcher, brand guidelines, one stylesheet, and existing production destinations.
 
 ## The method: evidence → options → consequences → next action → review
 
@@ -53,28 +53,17 @@ iFixit is a *prospective research and partnership lead only*. No contact, introd
 
 For public institutions, identify **specific statutory/program authority**, not presumed personal influence. Official civic starting points: [USAGov elected officials](https://www.usa.gov/elected-officials), [state/local governments](https://www.usa.gov/state-local-governments), [state election offices](https://www.usa.gov/state-election-office) and [Vote.gov](https://vote.gov/). For funding, start with [Grants.gov](https://www.grants.gov/), [NEA](https://www.arts.gov/), [SBA](https://www.sba.gov/), and each program's official eligibility criteria. Grants.gov is not a general individual-assistance source. Never imply minors qualify for a program without checking.
 
-## Market reference demonstration — dated, separate from PIXIE's live feed
+## Market-reference example (historical proposal; not live data)
 
-The Holdings README specifies Financial Modeling Prep reference quotations plus FRED macro series DGS10 (10-year U.S. Treasury yield) and VIXCLS (volatility index); normalized records have `referenceOnly: true` and cannot change synthetic PXCOIN or trust/rights/capacity state.
+The design separated optional external macroeconomic reference observations from synthetic resource and consequence review. A historical supplied snapshot was not independently verified as a public deployed feed; no quotations, private snapshots, account details or inferred valuations are reproduced here. The official series [FRED DGS10](https://fred.stlouisfed.org/series/DGS10) and [FRED VIXCLS](https://fred.stlouisfed.org/series/VIXCLS) illustrate the type of dated data that might support scenario context, subject to verification and applicable reuse terms. They are not market forecasts, participant outcomes, asset values, or evidence of an active integration.
 
-**Snapshot content supplied by the owner, 15 Nov 2026:** The generated JSON identifies `source.market: "fmp"`, `source.macro: "fred"`, `fetchedAt: "2026-11-15T14:48:15.572Z"` (08:48 CST), and `referenceOnly: true`. The supplied `quotes` array contains exactly two entries, both `source: "fred"` and `freshness: "observation"`. There are **no FMP equity, ETF or crypto entries** in this supplied snapshot. This confirms the provided snapshot's contents, **not** independent public reachability or an active FMP feed. The file's public URL/deployment provenance was not independently retrieved.
+Compare free library learning plus a borrowed device, supervised low-cost retrofit, and professional contracted work only after verifying real costs, rights, safety, accessibility, and capacity. Do not use an external market indicator to predict grants or sponsorship. The pilot is not a quoted budget or spending commitment.
 
-| Series | Supplied PIXIE snapshot value | Observation timestamp | Responsible use |
-|---|---|---|---|
-| DGS10 | 5.10%, FRED, reference only | 2026-11-12T00:00:00.000Z | Model financing/cost sensitivity using explicit assumptions and quotes, not grant likelihood |
-| VIXCLS | 18.70, FRED, reference only | 2026-11-12T00:00:00.000Z | Describe broad market volatility context; do not infer creator demand or sponsorship |
-
-Official series for external cross-check: [FRED DGS10](https://fred.stlouisfed.org/series/DGS10), [FRED VIXCLS](https://fred.stlouisfed.org/series/VIXCLS). Market-vendor rights and redistribution terms remain subject to review. The timestamp `fetchedAt` is when the snapshot claims it fetched data, **not** the observations' date. The actual feed still requires independent URL, deployment-receipt and source verification before claiming it is publicly operational.
-
-**Example of the actual decision method:** Compare (A) free library workshop plus borrowed device, (B) supervised low-cost parts retrofit, and (C) professional contracted retrofit. Keep each cash/time/accessibility/safety/rights consequence **synthetic until verified costs are sourced**. Advance A as the default beginner route for a teen; take B or C only after supervision, technical feasibility, documented recovery, permission and funding. This does not require a prediction from VIX or Treasury yields.
-
-The existing October consolidation draft includes an illustrative **$18,837 remote pilot planning total**, *not a quote or committed budget*. Validate workload, accessibility and participant honoraria, specialist review, eligible applicant, restrictions and funding before outreach or contracting.
-
-## Q1 2027 execution and evidence gates
+## Proposed Q1 2027 sequence and evidence gates (November 2026 draft)
 
 | Period | Bounded work | Evidence required to exit |
 |---|---|---|
-| Nov–Dec 2026 | Complete outstanding contributor/mobile release acceptance and reconcile current PRs; keep current production boundaries | Independent walkthrough, iPad Safari/VoiceOver or explicitly marked untested, test receipts, privacy and access findings; existing Training issue #42 remains the acceptance reference |
+| Nov–Dec 2026 | Complete outstanding contributor/mobile release acceptance and reconcile current PRs; keep current production boundaries | Independent walkthrough, iPad Safari/VoiceOver or explicitly marked untested, test receipts, privacy and access findings; then-current Training issue #42 was the acceptance reference; check current owning issue |
 | January 2027 | Test one teen-safe instrument reuse action plan through existing Companion, Training, Device Stewardship and Made-Sick handoffs | Participant-approved first completed action, safety/age check, correct source/eligibility labels, concrete blockers |
 | February 2027 | Compare three practical resource options in existing Holdings review; qualify *potential* partners and program eligibility without contacting them | Source citations, date checked, quoted versus assumed cost, contact role/authority, no fictional grant availability |
 | March 2027 | Evaluate bounded pilot viability and decide continue, revise or stop | Outcomes, total time/cost, accessibility, maintainer capacity, funding or client evidence, explicit owner decision |
@@ -93,11 +82,11 @@ The existing October consolidation draft includes an illustrative **$18,837 remo
 
 ## Next action for maintainers
 
-1. Link this milestone from the existing canonical ecosystem planning surface **after review**; do not add another public roadmap.
-2. Reconcile Holdings PR #65, privacy #60 and Training issue #42 against this scope.
+1. Treat this memo as a dated archive. Use the current canonical consolidation and project issues for active plans; do not add another public roadmap.
+2. Verify the current disposition of the historical work references in their owning repositories before considering implementation.
 3. Extend the existing creative-to-action assignment with iFixit as a *resource lead*.
 4. Demonstrate the **single teen-safe first action** and capture observation, without creating a new service.
-5. Confirm the actual market snapshot path and timestamp before publishing a live-data example.
+5. Do not publish a live-data example without independently verifying the source, access, timestamp, terms and deployment.
 6. Return a testable preview, changed-file list, open blockers and an owner decision point.
 
 **Build in public:** publish evidence of both progress and failure, source claims accurately, and never turn hypothetical social benefit or simulated economics into a promise.
