@@ -4,13 +4,15 @@ Scope: only ibloud/ibloud.github.io. External project repositories and live site
 
 ## Material 3 adaptation
 
-One authoritative stylesheet: `assets/portfolio-foundation.css`. Semantic M3 color pairs define surfaces, containers, primary actions, secondary accents, outlines and focus. Violet and teal retain the portfolio’s established direction. Typography uses system fonts, a role-based hierarchy, 18px body text and readable prose measures. Rounded filled/tonal actions, selected navigation containers and adaptive grids establish hierarchy without dependencies.
+One authoritative stylesheet: `assets/portfolio-foundation.css`. Semantic M3 color pairs define surfaces, containers, primary actions, secondary accents, outlines and focus. Violet and teal retain the portfolio’s established direction. Typography uses system fonts and a role-based hierarchy. The general noneditorial body baseline remains 18px; reading surfaces follow the owner-approved editorial scale: 20px default body (1.25rem at the conventional root), unitless 1.7 leading, and responsive 32–48px reading titles (2–3rem), with normal or relaxed tracking. Preserve role-specific navigation, display heroes and game UI. See the [shared editorial stylesheet direction](ECOSYSTEM_INSTRUCTIONS.md#shared-stylesheet-and-editorial-type--owner-direction-23-december-2026). Rounded filled/tonal actions, selected navigation containers and adaptive grids establish hierarchy without dependencies.
 
 The homepage emphasizes Dominique’s authorship, retaining the original text, with a proposed code-native D monogram, three entry paths and a source footer. The monogram is a review concept, not approved project branding. All 24 HTML pages share presentation and one theme script. Theme follows the operating system until selected; storage is device/origin-local and failure-safe. No analytics or account data collection were added.
 
 References: https://m3.material.io/foundations/ ; https://m3.material.io/styles/color/the-color-system ; https://m3.material.io/styles/typography/type-scale-tokens
 
 ## Verification
+
+Use existing shared tokens and the authoritative stylesheet for editorial prose, map/resource descriptions and indexes; retain intentional reading measure without constraining panels and grids. Verify mobile/tablet/desktop rendering at 100% and 200% text size/zoom, including 320 CSS px reflow, actual computed typography, no text clipping or horizontal overflow, current live stylesheet and generated copies where applicable. Keep physical-device and VoiceOver acceptance separate from automated results.
 
 48px control targets, visible focus, skip links, semantic headings, reduced-motion and forced-colors support. Paired text/container roles provide theme contrast. Static contract checks cover 24 HTML pages and local targets/fragments. The existing checker rejected valid footer navigation; it now checks primary navigation independently.
 
