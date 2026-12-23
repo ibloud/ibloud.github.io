@@ -109,6 +109,7 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   assert.ok(Math.abs(r.main-homeShell)<2&&Math.abs(r.section-r.main)<2&&Math.abs(r.panel-r.main)<2&&Math.abs(r.grid-r.main)<2,'Research shell, panel and grid match homepage width at '+width);
   assert.ok(!r.overflow&&Math.abs(r.proseX-r.x)<2&&r.prose<=r.section&&(width!==1440||r.prose<r.section*.8),'Research long prose stays readable and left-aligned at '+width);
  }
+ for(const pg of [researchPage,provenancePage]){for(const width of [320,768,1024,1440]){await pg.setViewportSize({width,height:900});const type=await pg.locator('main').evaluate(el=>{const h=getComputedStyle(el.querySelector('h1')),p=getComputedStyle(el.querySelector('p:not([class])'));return {title:parseFloat(h.fontSize),body:parseFloat(p.fontSize),leading:parseFloat(p.lineHeight)/parseFloat(p.fontSize),overflow:document.documentElement.scrollWidth>innerWidth}});assert.ok(type.title>=32&&type.title<=48&&type.body===20&&type.leading>=1.65&&!type.overflow,'editorial type and reflow '+width);}}
  await researchPage.close();await provenancePage.close();
  assert.equal(await homepage.locator('.theme-toggle').count(),1);
  const heroImage=collab.locator('.ll-collab-hero-art img');
