@@ -46,6 +46,12 @@ serving revision and physical-device acceptance were not verified by this invent
 | [Loptr-Lab/duet-solo-hackathon](https://github.com/Loptr-Lab/duet-solo-hackathon) — Two-player experimental Duet, static recovery, Weaver surface and Break This Build hub; these are distinct runtimes. | [AGENTS.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/AGENTS.md) | [README.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/README.md) · [CONTRIBUTING.md](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/docs/ecosystem-instruction-entry/CONTRIBUTING.md) | Pages workflow configures Break This Build; Railway demo is a dated documented destination, not freshly verified live here. |
 | [ibloud/duet_engine_architecture](https://github.com/ibloud/duet_engine_architecture) — Accessibility-first extraction/validation lab, not the production Duet build or four-player rules authority. | [AGENTS.md](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/AGENTS.md) | [README.md](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/README.md) · [LICENSE](https://github.com/ibloud/duet_engine_architecture/blob/docs/ecosystem-instruction-entry/LICENSE) | Pages workflow builds dist; current live publication and review URL unverified. |
 
+### Return to the Void and related research
+
+[ibloud/Paragon-Reborn](https://github.com/ibloud/Paragon-Reborn) owns the original game proposal, v1 fixtures and [MegaGrant material](https://ibloud.github.io/Paragon-Reborn/megagrant/). Its [project home](https://ibloud.github.io/Paragon-Reborn/) and proposal share a project sitemap advertised by the portfolio host. Keep review deployments out of discovery records.
+
+[Veiled Dominion](https://loptrlab.com/about.html#comparative-research) receives research separately from four-player canon. [Training](https://loptrlab.com/training/#tech-resources) owns optional reading. After review and release approval, sync the merged Training source through the engine repository’s existing publication script. The branded URL is canonical across both copies.
+
 ### Holds, conflicts and incomplete discovery
 
 - The complete Companion backend source handoff remains held under the existing
@@ -263,3 +269,25 @@ This section is the canonical ecosystem hosting note. Other repositories link he
 The existing [50 Ways portfolio entry](https://ibloud.github.io/ecosystem/projects/50-ways/) presents the show: story, creative vision, music and potential collaboration. The separate https://50ways.loptrlab.com/ site is the behind-the-scenes production, education and review record. Participants work through how the work might be used, promoted and monetized, including the waterfall, rights management, royalty collection and collaboration process. These are distinct connected experiences, not interchangeable preview/production versions or a finished model certified by the portfolio. This follows the portfolio/project separation used for Violet’s Revenge and Battle the Beast while preserving each work’s own medium, scope and rights.
 
 Gods of Mayhem is the human community of contributors, professionals, experienced practitioners and thought leaders with the time, resources and capacity to participate for the ecosystem’s benefit. They contribute experience and bounded review by choice. Agree scope, attribution, confidentiality, time and any compensation; do not presume endorsement, membership, credentials or a professional retainer. Collaborative correction and evidence protect everyone; public participation is not automatic legal approval. Private records and held PIXIE/Training capabilities retain their existing gates.
+
+## Interoperability boundaries — human review pending
+
+The existing ecosystem also needs an explicit map of identity, portable public records, private state, and external services. The [AT Protocol interoperability review](AT_PROTOCOL_INTEROPERABILITY_REVIEW.md) fills those documentation gaps without creating a new release commitment or implementation authority.
+
+The proposal separates PIXIE's publishing and stewardship roles; Made Sick's voluntary public discovery; Germ Network as an external encrypted messaging service; and optional DUET/Veiled Dominion public artifacts from authoritative gameplay. Existing AT identities and selected schemas are candidates for later feasibility work. Tap, self-hosted PDS operation, and application infrastructure require their own evidence and human decisions.
+
+**Current action: documentation and human comment only.** AT Protocol is not a PIXIE Release 1 dependency. No Relay, full AppView, public account hosting, or private-message federation is authorized by this map.
+
+**Human-governance gate remains LOCKED** until a proper, qualified second human administrator has actually been added to the relevant repository. Discussion, a profile, an invitation, automated checks, or this draft do not pass the gate. Local governance policies and destination canon authority continue to apply.
+
+## Deck Workshop implementation breadcrumb — 22 November 2026
+
+The portfolio repository now contains a standalone, local-first review workspace at [Deck Workshop](../deck-workshop/). It is a review surface, not a shared game runtime or replacement for either owning repository.
+
+- [Workshop overview](../deck-workshop/index.html) keeps Veiled Dominion and Violet's Revenge in separate review lanes, with independent browser-local notes and manual export.
+- [Card Lab](../deck-workshop/card-lab.html) exposes the archived 52-card reference for catalogue inspection and local deck-handling tests. This is a legacy Veiled Dominion / Sealed Deck reference only; it is not the current four-player rules engine.
+- Violet's Revenge remains a distinct horror game and separate card-game proposal. The Violet-themed 52-card artwork is not its card-game canon. No card list, turn flow, rules engine or terminal conditions have been inferred for it.
+- Source reconciliation and the preserved user-created [Deck Collection archive branch](https://github.com/ibloud/ibloud.github.io/tree/archive/sites-deck-collection-2026-11-17) are documented in the [workshop reconciliation record](../deck-workshop/docs/RECONCILIATION.md). The archive remains intact and is not a deployment source.
+- No Railway service, Discord bot, Roomy integration, API, multiplayer backend, custom domain or DNS change is part of this workspace.
+
+**Release evidence:** PR [#70](https://github.com/ibloud/ibloud.github.io/pull/70) was merged to main as [ecb0f0e](https://github.com/ibloud/ibloud.github.io/commit/ecb0f0eb096960a716108117c2e4c66d0df372db). The Deck Workshop-specific CI checks passed before merge. The GitHub Pages production workflow was triggered by the merge; its completion and live route acceptance are recorded separately and must not be inferred from the merge. Physical iPad/Safari/VoiceOver acceptance remains outstanding. See the [evidence ledger](DECK_PORTFOLIO_EVIDENCE.md) for the Pages result, subsequent #99 repair and route checks.

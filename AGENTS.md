@@ -56,6 +56,7 @@ Scope: this repository. Read this file and any deeper AGENTS.md applying to file
 - Complete the authorized implementation and appropriate checks before producing extra plans or documentation.
 
 ## Presentation and identity
+- For new or revised artwork, apply the [shared visual identity and art review gate](docs/ECOSYSTEM_INSTRUCTIONS.md#visual-identity-and-art-review-gate--owner-direction-21-december-2026) before generation, recoloring, or replacement. Read the owning project’s guidelines and inspect approved references; use a labeled placeholder for layout-only tests.
 - Read docs/PORTFOLIO_DESIGN.md and affected rules in assets/portfolio-foundation.css. Keep that file the single authoritative stylesheet; scope project exceptions.
 - Preserve project identities and approved artwork. Do not replace symbols, recolor all projects, introduce dependencies, or create competing design systems without explicit direction.
 - Keep one persistent contextual PIXIE launcher at bottom right, with safe-area spacing and visible focus. Reuse the existing approved sigil and behavior; PIXIE is distinct from Rebirth.

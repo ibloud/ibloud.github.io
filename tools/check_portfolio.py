@@ -13,7 +13,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 NAV_LABELS = ['Meet Dominique', 'Ecosystem', 'Research proposal', 'Collaborate', 'Provenance & AI']
-HOME_NAV_LABELS = ['Work', 'About', 'Contact', 'Ecosystem', 'World Map']
 WORLD_NAV_LABELS = NAV_LABELS[:2] + ['World Map'] + NAV_LABELS[2:]
 
 
@@ -30,6 +29,7 @@ class Page(HTMLParser):
         self.stylesheets = []
         self.inline_styles = []
         self.nav_labels = []
+        self.nav_targets = []
         self.in_nav = False
         self.in_nav_link = False
 
@@ -54,6 +54,7 @@ class Page(HTMLParser):
         if self.in_nav and tag == 'a':
             self.in_nav_link = True
             self.nav_labels.append('')
+            self.nav_targets.append((attrs.get('href'), attrs.get('aria-current')))
         if tag == 'link' and attrs.get('rel') == 'stylesheet':
             self.stylesheets.append(attrs.get('href', ''))
         for key in ('href', 'src'):
@@ -85,6 +86,17 @@ def main():
     sitemap_urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
     if len(sitemap_urls) != len(set(sitemap_urls)):
         failures.append('sitemap.xml: duplicate URLs')
+    foundation_css = (ROOT / 'assets/portfolio-foundation.css').read_text()
+    if not all(token in foundation_css for token in (
+        'display:grid;grid-template-columns:repeat(6,minmax(0,1fr))',
+        'grid-template-columns:repeat(2,minmax(0,1fr))',
+        '.ll-unified-nav a{grid-column:span 2;justify-content:center;text-align:center',
+        '.ll-unified-nav a:nth-child(4):nth-last-child(2){grid-column:2/span 2}',
+        '.ll-unified-nav a:nth-child(5):last-child{grid-column:4/span 2}',
+        '.ll-unified-nav a{grid-column:auto;font-size:.9rem',
+        ':root[data-theme="light"] body.ll-deck-workshop .ll-unified-nav a{color:var(--site-muted)}',
+    )):
+        failures.append('assets/portfolio-foundation.css: responsive shared navigation grid contract missing')
     for path, page in pages.items():
         def require(condition, reason):
             if not condition:
@@ -111,9 +123,18 @@ def main():
                         require(items[-1]['item'] == public_url, 'breadcrumb does not end at canonical page')
                     except (ValueError, KeyError, TypeError, IndexError):
                         require(False, 'invalid breadcrumb JSON')
-        expected_nav = HOME_NAV_LABELS if relative == 'index.html' else WORLD_NAV_LABELS if relative in ('ecosystem/index.html', 'sitemap/index.html') else NAV_LABELS
+        expected_nav = WORLD_NAV_LABELS if relative in ('index.html', 'collaborate/index.html', 'ecosystem/index.html', 'research/index.html', 'provenance/index.html', 'sitemap/index.html') else NAV_LABELS
         require(all(page.tags.count(tag) == 1 for tag in ('main', 'h1')) and page.nav_labels == expected_nav, 'expected one primary navigation, main and h1')
         require(page.nav_labels == expected_nav, 'primary navigation labels differ')
+        if relative in ('research/index.html', 'provenance/index.html'):
+            home = pages[ROOT / 'index.html']
+            require(page.nav_labels == home.nav_labels, 'primary navigation differs from the homepage')
+            require(len(page.nav_targets) > 2 and page.nav_targets[2] == ('../sitemap/', None),
+                    'primary navigation must link to World Map in the homepage position')
+            current = [label for label, (href, state) in zip(page.nav_labels, page.nav_targets)
+                       if state == 'page' and href == './']
+            require(current == (['Research proposal'] if relative.startswith('research/') else ['Provenance & AI']),
+                    'primary navigation must identify the current page')
         require(len(page.ids) == len(set(page.ids)), 'duplicate IDs')
         require(not page.inline_styles and 'style' not in page.tags, 'page-local CSS')
         require('tailwind' not in text.lower(), 'runtime Tailwind dependency')
