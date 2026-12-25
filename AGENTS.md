@@ -62,10 +62,11 @@ Scope: this repository. Read this file and any deeper AGENTS.md applying to file
 - Keep one persistent contextual PIXIE launcher at bottom right, with safe-area spacing and visible focus. Reuse the existing approved sigil and behavior; PIXIE is distinct from Rebirth.
 - Preserve accessible typography, theme contrast, normal heading tracking, 48px controls, keyboard access, and reduced-motion behavior. Browser checks do not establish physical iPad/Safari/VoiceOver acceptance.
 - External brand references are contextual sources, not automatic authority over this repository.
+- Follow the [shared audience-first Material 3 adaptation](docs/ECOSYSTEM_INSTRUCTIONS.md#audience-first-material-3-adaptation--owner-direction-25-december-2026). Start with audience, purpose and primary action; apply approved local roles and art with clear visual hierarchy, meaningful responsive spacing and deliberate feature placement. Time-sensitive invitations use explicit expiry and stable archives. Do not reuse Story Lab's palette as the portfolio theme.
 
 ## Delivery
 - Production is GitHub Pages from this repository. Vercel is for review previews. Do not change hosting, DNS, canonical URLs, or production routing as part of design work.
-- For visual changes provide a direct Vercel URL to the affected page, not a dashboard or code file as a substitute for visual review.
+- For visual changes provide a direct exact-commit review URL to the affected page, not a dashboard or code file as a substitute for visual review. Reuse an existing Vercel review build when available, batch related changes to conserve preview quota, and avoid generating new previews solely for documentation-only changes.
 - Keep review changes on a branch/PR until the user authorizes merge. Earlier release approval does not authorize unrelated future releases.
 - Report what changed, checks performed, and remaining unverified items. Do not claim publication or preview availability without verifying it.
 
