@@ -45,3 +45,7 @@ The homepage uses static preview renders from Polyfork, selected for a coherent 
 | App Icon Family | `app-icon-family-d686c7` | https://polyfork.dev/asset/app-icon-family-d686c7 | Systems/tools visual for case study | Free asset; Polyfork commercial-use statement / CC BY 4.0 mesh note |
 
 Local static renders are stored in `assets/polyfork-*.png`. Polyfork artwork supplements the established Dominique/Loptr Lab symbol alphabet and is not a new logo or project canon.
+
+## Owner-approved audience-first Material 3 adaptation — 25 December 2026
+
+Follow the [shared design direction](ECOSYSTEM_INSTRUCTIONS.md#audience-first-material-3-adaptation--owner-direction-25-december-2026). The Story Lab's owner-approved [featured NYE invitation](https://github.com/ibloud/ibloud-ivxx-story-lab/pull/39) is a pattern for visible purpose and a clearly differentiated next action, not a request to copy that site's skin. For the portfolio, keep its established palette, existing typography, approved art and single foundation stylesheet. Use semantic pairs and native controls; distinguish primary and secondary actions, preserve balanced responsive space and accessible story/project entry points. Keep research records distinct from audience-facing experiences. Offer time-limited features only with verified source, local date/time zone, explicit expiry and an accessible historical archive. Keep one canonical production host, avoid duplicate previews, and verify real links and interaction states before requesting owner release approval.
