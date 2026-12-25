@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title description">
+<title id="title">Rose Realm — proposed terrain and line-of-sight map</title>
+<desc id="description">Designer-only plan. Optional Gravity Pit at low H0, terrace H1, switchbacks H2 screened by a tall basalt ridge, then guarded gate at H3; the enclosed bud is behind the gate. Higher cliff crown is nontraversable. Exact coordinates and rules are proposed, not legacy canon.</desc>
+<defs>
+ <pattern id="grid" x="85" y="135" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M0 0H70V70" fill="none" stroke="#b5a68d" stroke-width="1"/></pattern>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#4c3732" stroke-width="4"/></pattern>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#29221d"/></marker>
+</defs>
+<rect width="1600" height="1100" fill="#f4e8d0"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#241d18">
+<text x="60" y="62" font-size="39" font-weight="bold">ROSE REALM · TERRAIN GRAYBOX</text>
+<text x="62" y="101" font-size="23">Production view only · Proposed geography · Not the player’s fog-restricted map</text>
+<!-- plan, drawing origin 100, 975; 3.5 px per metre -->
+<rect x="100" y="135" width="560" height="840" fill="#e8d5b9" stroke="#3e332c" stroke-width="3"/>
+<rect x="100" y="135" width="560" height="840" fill="url(#grid)" opacity=".5"/>
+<path d="M100 135H660V300L590 399L499 401L401 350L313 278L243 205Z" fill="#725d4d" opacity=".85" stroke="#493831" stroke-width="4"/>
+<path d="M660 305V975H565L560 720L372 620L387 480L442 407L536 398Z" fill="url(#hatch)" opacity=".45"/>
+<path d="M660 305V975H565L560 720L372 620L387 480L442 407L536 398Z" fill="none" stroke="#533b30" stroke-width="3" stroke-dasharray="12 9"/>
+<text x="586" y="822" font-size="21" transform="rotate(-90 586 822)">ABYSS / NO ROUTE</text>
+<path d="M285 600L325 538L343 470L405 405L456 442L414 520L390 588L335 647Z" fill="#56443b" stroke="#382820" stroke-width="3"/>
+<path d="M285 600L325 538L343 470L405 405L456 442L414 520L390 588L335 647Z" fill="url(#hatch)"/>
+<text x="365" y="544" font-size="20" text-anchor="middle" transform="rotate(-64 365 544)" fill="#f4e8d0">OCCLUDER</text>
+<circle cx="240" cy="852.5" r="66" fill="#d6bb93" stroke="#3e332c" stroke-width="4" stroke-dasharray="12 8"/>
+<circle cx="240" cy="852.5" r="45" fill="none" stroke="#a06944" stroke-width="5"/>
+<rect x="330" y="661" width="112" height="82" rx="14" fill="#d1b893" stroke="#3e332c" stroke-width="4"/>
+<rect x="201" y="448" width="112" height="82" rx="14" fill="#b39b7a" stroke="#3e332c" stroke-width="4"/>
+<rect x="389" y="271" width="122" height="79" rx="14" fill="#e8d5b9" stroke="#3e332c" stroke-width="4"/>
+<ellipse cx="550" cy="257.5" rx="66" ry="78" fill="#82534b" stroke="#3e332c" stroke-width="3"/>
+<ellipse cx="550" cy="257.5" rx="44" ry="58" fill="#a76855" stroke="#3e332c" stroke-width="3"/>
+<ellipse cx="550" cy="257.5" rx="23" ry="34" fill="url(#hatch)" stroke="#30231c" stroke-width="2"/>
+<path d="M543 252L552 244L560 252L550 273Z" fill="#f8d398" stroke="#4c3027" stroke-width="2"/>
+<path d="M240 852.5L157 811L182 758L246 758L287 726L387 702L320 656L230 652L190 598L187 540L257.5 502.5L198 448L179 389L216 350L272 350L310 314L420 310" fill="none" stroke="#f5e8cf" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 852.5L157 811L182 758L246 758L287 726L387 702L320 656L230 652L190 598L187 540L257.5 502.5L198 448L179 389L216 350L272 350L310 314L420 310" fill="none" stroke="#382d26" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g fill="#2a2420" stroke="#f8eacf" stroke-width="3">
+<circle cx="240" cy="852.5" r="19"/><circle cx="387" cy="702" r="19"/><circle cx="257.5" cy="502.5" r="19"/><circle cx="450" cy="310" r="19"/>
+</g>
+<g font-size="21" font-weight="bold" fill="#fff9e9" text-anchor="middle">
+<text x="240" y="860">0</text><text x="387" y="710">1</text><text x="257.5" y="510">2</text><text x="450" y="318">3</text>
+</g>
+<g font-size="19" font-weight="bold">
+<text x="112" y="935">H0 · GRAVITY PIT (OPTIONAL)</text><text x="331" y="650">H1 · TERRACE</text><text x="112" y="435">H2 · SWITCHBACK</text><text x="111" y="371">H3 · GATE PLATFORM</text>
+<text x="471" y="161">ROSE FACE</text>
+</g>
+<path d="M450 310L510 270" fill="none" stroke="#241d18" stroke-width="4" stroke-dasharray="6 6"/>
+<path d="M480 279L488 295M475 294L493 280" stroke="#8a281f" stroke-width="7" stroke-linecap="round"/>
+<text x="524" y="357" font-size="18" font-weight="bold">BUD</text><text x="508" y="380" font-size="18">occluded</text>
+<text x="111" y="166" font-size="22" font-weight="bold">N</text><path d="M126 220V177" stroke="#28201a" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M100 1004H170" stroke="#28201a" stroke-width="5"/><path d="M100 996V1012M170 996V1012" stroke="#28201a" stroke-width="3"/><text x="184" y="1012" font-size="20">20 m</text><text x="100" y="1050" font-size="22">160 × 240 m test field · North +Y</text>
+<!-- right-side interpretive section -->
+<text x="718" y="160" font-size="31" font-weight="bold">ELEVATION PROFILE (SCHEMATIC)</text>
+<rect x="730" y="195" width="790" height="355" rx="12" fill="#e5d3b5" stroke="#544234" stroke-width="2"/>
+<path d="M750 509L835 509L835 477L1005 477L1005 445L1160 445L1160 413L1290 413L1290 249L1350 220L1425 235L1482 304L1498 509Z" fill="#765c4a" opacity=".85" stroke="#3c2e25" stroke-width="3"/>
+<path d="M1200 414H1460V470H1200Z" fill="#3c2824"/>
+<path d="M1370 414C1335 364 1382 332 1430 360C1480 390 1460 446 1413 452C1370 454 1348 428 1370 414Z" fill="#9e5d50" stroke="#553a2f" stroke-width="4"/>
+<path d="M1411 392C1426 391 1442 412 1412 434C1390 416 1397 399 1411 392Z" fill="#f8d398"/>
+<path d="M1230 413V367L1254 342L1278 367V413" stroke="#e4c8a4" stroke-width="6" fill="#30241c"/>
+<path d="M1254 355V407M1245 376H1263" stroke="#f8c476" stroke-width="4"/>
+<path d="M754 509H831L850 477H1002L1021 445H1157L1175 413H1222" stroke="#f8e5c4" stroke-width="5" fill="none" stroke-dasharray="12 8"/>
+<path d="M1015 446V365L1059 350L1094 446" fill="#483731" stroke="#241d18" stroke-width="3"/>
+<g font-size="18" font-weight="bold"><text x="754" y="533">H0 0m</text><text x="851" y="468">H1 +4m</text><text x="935" y="437">H2 +8m</text><text x="1125" y="391">H3 +12m</text><text x="1280" y="211">Cliff crown +30m*</text><text x="1364" y="493">Bud hidden</text></g>
+<text x="740" y="584" font-size="20">* Background height only, not an extra gameplay elevation band.</text>
+<text x="720" y="639" font-size="31" font-weight="bold">DISCOVERY / FOG TESTS</text>
+<rect x="725" y="665" width="795" height="96" rx="12" fill="#fff5e4" stroke="#382c24" stroke-width="2"/>
+<circle cx="755" cy="698" r="13" fill="#2f4e40"/><text x="784" y="704" font-size="24" font-weight="bold">VISIBLE — current line of sight</text><text x="753" y="739" font-size="20">H3 reveals gate; solid geometry still hides the bud.</text>
+<rect x="725" y="773" width="795" height="96" rx="12" fill="#fff5e4" stroke="#382c24" stroke-width="2"/>
+<circle cx="755" cy="807" r="13" fill="#fff5e4" stroke="#2e231c" stroke-width="3" stroke-dasharray="5 3"/><text x="784" y="813" font-size="24" font-weight="bold">STALE — remembered static information</text><text x="753" y="848" font-size="20">Previously discovered courtyard after leaving it; no live data.</text>
+<rect x="725" y="881" width="795" height="96" rx="12" fill="#fff5e4" stroke="#382c24" stroke-width="2"/>
+<rect x="742" y="900" width="26" height="26" fill="url(#hatch)" stroke="#2e231c" stroke-width="2"/><text x="784" y="921" font-size="24" font-weight="bold">UNEXPLORED — no hidden details exposed</text><text x="753" y="955" font-size="20">Map, screen reader and visual world share the same state.</text>
+<text x="727" y="1040" font-size="22" font-weight="bold">Proposed shape only · Review physical scale, routes and canon.</text>
+</g>
+</svg>
