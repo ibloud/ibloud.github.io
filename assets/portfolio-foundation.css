@@ -499,3 +499,13 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 :is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main :is(p,li,dd,blockquote){font-size:1.25rem;line-height:1.7}
 :is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main h1{font-size:clamp(2rem,calc(1.5rem + 1.5vw),3rem);line-height:1.2}
 :is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main h2{font-size:clamp(2rem,calc(1.75rem + .85vw),2.5rem);line-height:1.25}
+
+/* Ecosystem orientation — native, captioned player; no autoplay. */
+.ll-ecosystem-directory .eco-welcome{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2rem);align-items:start}
+.ll-ecosystem-directory .eco-welcome-copy,.ll-ecosystem-directory .eco-welcome-media{min-width:0}
+.ll-ecosystem-directory .eco-welcome-media{margin:0;width:100%}
+.ll-ecosystem-directory .eco-welcome video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11121d;border:1px solid var(--site-border);border-radius:.75rem}
+.ll-ecosystem-directory .eco-welcome figcaption{margin-top:.65rem;color:var(--site-muted);font-size:1rem;line-height:1.5}
+.ll-ecosystem-directory .eco-welcome-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.4rem}
+.ll-ecosystem-directory .eco-welcome-links a{min-height:3rem;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;padding-block:.5rem}
+@media(min-width:64rem){.ll-ecosystem-directory .eco-welcome{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
