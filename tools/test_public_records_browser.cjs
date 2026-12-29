@@ -22,6 +22,14 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   if(url.origin==='https://loptr-lab.github.io' && url.pathname==='/pay-it-forward/wolfs-gambit/road-to-wembley.webp' && route.request().resourceType()==='image') {
    return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1021"/>'});
   }
+  // Mock exactly these approved first-party artwork assets; no other requests bypass provider assertions.
+  const houseArt = {
+   'https://loptrlab.com/mayhem/assets/phuck-anti-corporate.png':[1672,941],
+   'https://duet.loptrlab.com/images/duet-social-preview-2026-11.png':[1280,640]
+  }[url.href];
+  if(houseArt && route.request().resourceType()==='image') {
+   return route.fulfill({contentType:'image/svg+xml',body:`<svg xmlns="http://www.w3.org/2000/svg" width="${houseArt[0]}" height="${houseArt[1]}"/>`});
+  }
   thirdParty++;
   if(url.hostname==='plc.directory') return route.fulfill({json:identity});
   if(url.hostname==='eurosky.social') {
@@ -39,13 +47,27 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
  });
 	 await page.goto(BASE+'/ecosystem/');await page.waitForTimeout(200);assert.equal(thirdParty,0,'no data-provider requests before action');assert.equal(await page.locator('.public-test-pixie img').getAttribute('src'),'https://pixie.loptrlab.com/assets/pixie-hero-proposal.png','approved PIXIE portrait source');
 	 const workshopPage=await context.newPage();await workshopPage.goto(BASE+'/deck-workshop/');for(const width of [390,1024]){await workshopPage.setViewportSize({width,height:900});const nav=workshopPage.locator('nav[aria-label="Main navigation"]');const layout=await nav.evaluate(el=>{const links=[...el.querySelectorAll('a')].map(a=>{const r=a.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(a);return{x:r.x,width:r.width,center:r.x+r.width/2,top:r.top+r.height/2,text:a.innerText.trim(),lines:new Set([...range.getClientRects()].map(t=>Math.round(t.y))).size}});const r=el.getBoundingClientRect();return{columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,rows:new Set(links.map(a=>Math.round(a.top))).size,navCenter:r.x+r.width/2,links}});assert.equal(layout.columns,width===390?2:6,`workshop nav columns at ${width}`);assert.equal(layout.rows,width===390?3:2,`workshop nav rows at ${width}`);assert.ok(layout.links.every(link=>link.lines<=2),`no label exceeds two lines at ${width}`);assert.equal(layout.links.find(link=>link.text==='Collaborate')?.lines,1,`Collaborate remains one line at ${width}`);assert.ok(await workshopPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`workshop no horizontal overflow at ${width}`);const centered=width===390?layout.links[4].center:(layout.links[3].center+layout.links[4].center)/2;assert.ok(Math.abs(centered-layout.navCenter)<2,`workshop final row centered at ${width}`)}for(const theme of ['dark','light']){await workshopPage.evaluate(t=>document.documentElement.dataset.theme=t,theme);const headerAudit=await new AxeBuilder({page:workshopPage}).include('.ll-unified-header').withRules(['color-contrast']).analyze();assert.deepEqual(headerAudit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`workshop header color contrast ${theme}`)}await workshopPage.close();
-	 // General content fills the assigned section; intentional reading-page measures remain scoped.
+	 const spots=page.locator('#house-spots article');
+ assert.equal(await spots.count(),2,'two first-party house spots');
+ assert.deepEqual(await spots.locator('a').evaluateAll(links=>links.map(a=>a.href)),[
+  'https://loptrlab.com/mayhem/press.html#the-waldo-effect',
+  'https://break.loptrlab.com/#community-play'
+ ],'house spots point to distinct verified actions');
+ assert.ok(await spots.evaluateAll(cards=>cards.every(card=>{
+  const image=card.querySelector('img'),label=card.querySelector('.tag');
+  return label && label.textContent.startsWith('Loptr Lab house spot') && image && image.alt.length>0 && image.loading==='lazy' && image.referrerPolicy==='no-referrer' && card.querySelectorAll('a').length===1;
+ })),'house spots identify first-party ownership and accessible, privacy-conscious artwork');
+ // General content fills the assigned section; intentional reading-page measures remain scoped.
  for(const width of [390,768,1024,1440]){
   await page.setViewportSize({width,height:900});
   const actual=await page.locator('#resources .eco-section-head').evaluate(el=>{const p=el.querySelector('p:last-child');const style=getComputedStyle(el.parentElement);const available=el.parentElement.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);return {section:el.getBoundingClientRect().width,available,paragraph:p.getBoundingClientRect().width,overflow:document.documentElement.scrollWidth>innerWidth}});
   assert.ok(Math.abs(actual.section-actual.available)<2, 'section header uses its assigned width at '+width);
   assert.ok(Math.abs(actual.paragraph-actual.section)<2, 'body paragraph fills section at '+width);
   assert.equal(actual.overflow,false,'no document overflow at '+width);
+  assert.ok(await spots.evaluateAll(cards=>cards.every(card=>{
+   const image=card.querySelector('img').getBoundingClientRect(), link=card.querySelector('a').getBoundingClientRect(), box=card.getBoundingClientRect();
+   return image.width<=box.width && link.width<=box.width && link.height>=48;
+  })),'house spot artwork fits and CTAs have touch targets at '+width);
  }
  // Collaborate uses the same wide shell as the header, with separately measured prose.
  const collab=await context.newPage();
