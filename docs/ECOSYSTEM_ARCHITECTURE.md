@@ -213,6 +213,18 @@ independent acceptance are separate evidence states. No Companion source
 reconstruction, backend migration, automatic synchronization, membership or
 private-data integration is authorized by these routing corrections.
 
+## Physical equipment and creator ownership — 30 December 2026
+
+The owner-directed hardware development separates personal ownership from temporary venue equipment. Do not create a second product architecture, shared runtime, or inferred partnership just because interfaces carry the same narrative vocabulary.
+
+- [PIXIE Device Stewardship — Hardware Pathways](https://github.com/ibloud/pixie-device-stewardship/blob/main/docs/HARDWARE-PATHWAYS.md) is the maintained shared equipment, repair, economics and acceptance reference. Standard T-Embed (Socialite / Grad Student) and Cardputer ADV (Curator / PIXIE) are proposed personal handhelds; one physical pair and actual fit/firmware/transport evidence are still required.
+- [Creator OS architecture](https://github.com/ibloud/pixie-creator-os/blob/main/docs/architecture.md) owns the local companion-to-large-screen handoff, consent, portable export and identity/storage seams. The dedicated tablet and home services are separate future implementation gates; PDS does not replace private files or match authority.
+- [Veiled Dominion engine architecture](https://github.com/Loptr-Lab/veiled-dominion-engine/blob/main/ARCHITECTURE_OVERVIEW.md) owns game-state authority and experimental companion input; personal gear does not rewrite story canon, game rules or human contributor membership.
+- [GerryLand field equipment](https://mreazy.loptrlab.com/GERRYLAND-EQUIPMENT.html) and its [operator handoff](https://github.com/ibloud/ibloud-ivxx-story-lab/blob/main/assets/gerryland/dev-handoff.txt) own the proposed temporary venue rental fleet, including safe recovery and maintenance. Land, Sand and Sea are venue templates, not a deployed network.
+- [Training — Merchandise & Hardware Design, source PR #124](https://github.com/Loptr-Lab/training/pull/124) owns the free concept exercise, costs and review criteria. Handheld enclosure design is level 1, tablet integration level 2, and venue fleet stewardship level 3; apparel is parallel. Publishing requires accepted source and the existing branded-site sync. No purchase, firmware release, native testing, paid support activation or new hosting is implied.
+
+The first common evidence milestone is a synthetic, consented two-device receipt exchange with a separate accessible virtual interface, offline recovery and duplicate rejection. The virtual route is not a substitute for physical-only achievements; physical participants need the specified rented, owned or gifted device. Keep participant and commercial terms distinct; no paid offer or hardware purchase is authorized merely by documenting the proposal. Concept direction: Dominique Devereaux; AI-assisted documentation.
+
 ## Development lineage
 
 The working lineage is:
