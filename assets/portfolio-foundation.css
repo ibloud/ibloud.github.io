@@ -341,10 +341,18 @@ body.ll-card-lab{color-scheme:dark;--bg:#101014;--panel:#1b1a22;--line:#44404c;-
 .ll-ecosystem-directory #public-test .public-test-pixie{left:0}
 .ll-ecosystem-directory #public-test .public-test-grid{margin-top:1.5rem}
 .ll-ecosystem-directory #public-test .public-test-grid>div{padding:clamp(1rem,2.5vw,1.5rem);border:1px solid var(--site-border);border-radius:1rem}
-.ll-ecosystem-directory #live-work-research figure{margin:0;max-width:24rem;justify-self:start}
-.ll-ecosystem-directory #live-work-research figure img{display:block;width:160px;height:auto;max-width:100%}
-.ll-ecosystem-directory #live-work-research figcaption{font-size:1rem;color:var(--site-muted);margin-top:.75rem}
-.ll-ecosystem-directory .eco-principles{max-width:70ch}
+/* Preserve the supplied reference's aspect ratio, with a measured, centered caption. */
+.ll-ecosystem-directory #live-work-research .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));align-items:start}
+.ll-ecosystem-directory #live-work-research figure{margin:0;width:min(100%,20rem);justify-self:center;min-width:0}
+.ll-ecosystem-directory #live-work-research figure>a{display:block;width:min(100%,18rem);margin-inline:auto}
+.ll-ecosystem-directory #live-work-research figure img{display:block;width:100%;height:auto;object-fit:contain}
+.ll-ecosystem-directory #live-work-research figcaption{font-size:1.125rem;line-height:1.7;color:var(--site-muted);margin-top:.75rem}
+.ll-ecosystem-directory .eco-guidance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:clamp(1.75rem,4vw,3rem);align-items:start;border-top:1px solid var(--site-border);padding-block:var(--site-section)}
+.ll-ecosystem-directory .eco-principles{min-width:0;width:100%}
+.ll-ecosystem-directory .eco-guidance-links{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.ll-ecosystem-directory :is(#live-work-research .grid,.eco-guidance-grid) :is(p:not(.eyebrow),li){font-size:1.25rem;line-height:1.7}
+.ll-ecosystem-directory .eco-guidance-grid h2{font-size:clamp(2rem,3vw,3rem);line-height:1.25}
+.ll-ecosystem-directory .eco-guidance-links a{min-height:3rem;display:inline-flex;align-items:center;max-width:100%;padding-block:.5rem}
 @media(min-width:45rem){.ll-ecosystem-directory .eco-grid,.ll-ecosystem-directory .eco-pitches{grid-template-columns:repeat(2,minmax(0,1fr))}.ll-ecosystem-directory .eco-feature{grid-column:1/-1;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
 @media(min-width:48rem){.ll-ecosystem-directory .eco-paths{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:68rem){.ll-ecosystem-directory .eco-grid.eco-three{grid-template-columns:repeat(3,minmax(0,1fr))}}

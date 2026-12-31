@@ -47,6 +47,33 @@ const identity={id:DID,service:[{id:'#atproto_pds',type:'AtprotoPersonalDataServ
   assert.ok(Math.abs(actual.paragraph-actual.section)<2, 'body paragraph fills section at '+width);
   assert.equal(actual.overflow,false,'no document overflow at '+width);
  }
+
+ // Ecosystem end matter: the two related sections share one row when there is
+ // adequate reading width, and stack with large text or narrow screens.
+ await page.locator('#live-work-research img').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#live-work-research img').naturalWidth>0);
+ for(const width of [320,390,820,1024,1366,1440]){
+  for(const scale of [100,200]){
+   await page.setViewportSize({width,height:1000});
+   await page.evaluate(s=>document.documentElement.style.fontSize=s+'%',scale);
+   const result=await page.evaluate(()=>{
+    const grid=document.querySelector('.eco-guidance-grid'), children=[...grid.children], boxes=children.map(el=>el.getBoundingClientRect());
+    const g=grid.getBoundingClientRect(), rootSize=parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const gap=parseFloat(getComputedStyle(grid).columnGap);
+    const image=document.querySelector('#live-work-research img'), rect=image.getBoundingClientRect(), figure=image.closest('figure').getBoundingClientRect();
+    return {width:g.width,rootSize,gap,sideBySide:Math.abs(boxes[0].top-boxes[1].top)<2 && boxes[1].left>boxes[0].right,stacked:boxes[1].top>=boxes[0].bottom,overflow:document.documentElement.scrollWidth>innerWidth,imageWidth:rect.width,imageHeight:rect.height,figureWidth:figure.width,naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,linkHeights:[...grid.querySelectorAll('.eco-guidance-links a')].map(a=>a.getBoundingClientRect().height)};
+   });
+   const wide=result.width>=50*result.rootSize+result.gap-1;
+   assert.ok(wide?result.sideBySide:result.stacked,`guidance layout ${width}px ${scale}%`);
+   assert.equal(result.overflow,false,`ecosystem overflow ${width}px ${scale}%`);
+   assert.equal(result.naturalWidth,720,'higher-resolution original source loaded');
+   assert.ok(result.imageWidth<=result.figureWidth+1,`reference fits figure ${width}px ${scale}%`);
+   assert.ok(Math.abs(result.imageWidth/result.imageHeight-.8)<.02,`reference aspect ratio ${width}px ${scale}%`);
+   if(width===1366&&scale===100)assert.ok(result.imageWidth>=240,'reference is proportionately sized, not fixed at 160px');
+   assert.ok(result.linkHeights.every(h=>h>=48),'guidance links have 48px targets');
+  }
+ }
+ await page.evaluate(()=>document.documentElement.style.fontSize='');
  // Collaborate uses the same wide shell as the header, with separately measured prose.
  const collab=await context.newPage();
  // Fixture only: production uses the same approved portrait as the ecosystem.

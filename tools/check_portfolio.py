@@ -108,6 +108,17 @@ def main():
         require(page.head_titles == 1, 'expected one document title in head')
         require(len(page.descriptions) == 1 and bool(page.descriptions[0]), 'expected one nonempty description')
         require(len(page.canonicals) == 1 and page.canonicals[0].startswith('https://ibloud.github.io/'), 'expected one HTTPS portfolio canonical')
+        if relative == 'ecosystem/projects/50-ways/index.html':
+            for token in (
+                'property="og:title"', 'property="og:description"',
+                'property="og:url" content="https://ceo.loptrlab.com/ecosystem/projects/50-ways/"',
+                'property="og:image" content="https://50ways.loptrlab.com/assets/social-preview.png"',
+                'property="og:image:width" content="1280"',
+                'property="og:image:height" content="640"',
+                'property="og:image:alt"', 'name="twitter:card" content="summary_large_image"',
+            ):
+                require(token in text, f'50 Ways sharing preview missing {token}')
+
         if page.canonicals == [public_url]:
             require(public_url in sitemap_urls, 'self-canonical page missing from sitemap')
             if public_url != 'https://ibloud.github.io/':
