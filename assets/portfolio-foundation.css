@@ -525,3 +525,11 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 .dd-manuscript #corvus .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;gap:1.5rem;margin:1.5rem 0 2.25rem}
 .dd-manuscript #corvus .grid.two>*{min-width:0}
 .dd-manuscript #corvus .story-section-heading{margin-block:1.5rem 1rem}
+
+/* Candlelight campaign introduction: preserve the story palette and existing halo. */
+.dd-manuscript .story-hero .lead,.dd-manuscript #campaign :is(p:not(.eyebrow),li),.dd-manuscript #story-library p{font-size:1.25rem;line-height:1.7}
+.dd-manuscript #campaign .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;gap:1.5rem;margin-block:1.5rem}
+.dd-manuscript #campaign .grid.two>*{min-width:0}
+.dd-manuscript .dd-campaign-follow{margin-top:1.5rem}
+.dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;align-items:stretch}
+.dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions a{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.75rem 1rem;border:1px solid var(--site-link);border-radius:2rem;text-align:center;text-decoration:none;line-height:1.35}

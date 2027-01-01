@@ -13,6 +13,12 @@ const assert=require('node:assert/strict');
   assert.ok(requests.every(url=>url.startsWith(base)),'no external fonts, scripts, trackers or embeds');
   assert.equal((await page.locator('#pitch-title').innerText()).replace(/\s+/g,' ').trim(),'The Diary of Death’s Daughter');
   assert.equal(await page.locator('main').count(),1);
+  assert.equal(await page.locator('main > section').nth(1).getAttribute('id'),'campaign');
+  assert.equal(await page.locator('main > section').nth(2).getAttribute('id'),'corvus');
+  assert.equal(await page.locator('.story-hero .ll-primary-link').getAttribute('href'),'#campaign');
+  assert.equal(await page.locator('#campaign a[href="https://www.kickstarter.com/profile/loptrlab"]').count(),1);
+  assert.match(await page.locator('#campaign').innerText(),/project-specific pre-launch signup is not available yet/);
+  assert.ok(await page.locator('#campaign a[href="https://violet.daddyslittlemortis.com/demo/"]').count()===1);
   assert.ok(await page.locator('a[href="#corvus"]').count()>=1);
   assert.equal(await page.locator('#corvus img').count(),1);
   await page.locator('#corvus img').scrollIntoViewIfNeeded();
@@ -50,7 +56,7 @@ const assert=require('node:assert/strict');
   // First keyboard target is the skip link; Enter takes focus to main.
   await page.reload();await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.className),'skip-link');
   await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
-  const visited=new Set();for(let i=0;i<100;i++){await page.keyboard.press('Tab');visited.add(await page.evaluate(()=>document.activeElement.tagName+':'+document.activeElement.textContent.trim()));}
+  const visited=new Set();for(let i=0;i<150;i++){await page.keyboard.press('Tab');visited.add(await page.evaluate(()=>document.activeElement.tagName+':'+document.activeElement.textContent.trim()));}
   assert.ok([...visited].some(x=>x.startsWith('A:Explore IBLoud on Wattpad')));assert.ok([...visited].some(x=>x.startsWith('A:Explore the proposed series')));
   assert.ok([...visited].some(x=>x.startsWith('SUMMARY:Can I read')));
   const question=page.locator('#questions summary').first();await question.focus();await page.keyboard.press('Enter');assert.equal(await question.evaluate(el=>el.parentElement.open),true);

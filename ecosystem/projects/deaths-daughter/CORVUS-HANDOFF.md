@@ -13,7 +13,7 @@ Ancient Primordials have a distinct design rule: inherited craftsmanship rather 
 ## Implementation and portability evidence
 - The 2D concept is not a complete mesh, rig, performance reference, costume pattern or engineering design.
 - A separate neutral Blender graybox contains 65 mesh objects, 3 cameras and named arrival, theater and portal markers. The uncompressed glTF 2.0 binary (189,112 bytes) was exported and reimported in Blender with 68 named nodes. Model does not reproduce the character sheet’s final craft.
-- Actual Aura workspace file import, walking, collisions, portal behaviors, completion, reset and return remain unverified; no UEFN validation, publication, official island, camera migration, physical device or VoiceOver acceptance.
+- On January 1, the owner’s physical iPad screenshot showed the same island graybox rendered in Aura’s custom local file viewer (filename arcade-island-graybox 2.glb; status Loaded in this viewer); a second screenshot and owner confirmation show successful rotation and zoom. The workspace upload and walkthrough are separate: walking, collisions, portal behaviors, completion, reset and return remain unverified; no UEFN validation, publication, official island, camera migration, physical device or VoiceOver acceptance.
 - Original 3D project and optional artifact handoff remain in private creator review; do not expose private Library paths, correspondence or character reference boards.
 
 ## Audience and production boundary
@@ -22,3 +22,7 @@ The [Mortis by Candlelight](https://www.daddyslittlemortis.com/after-the-healing
 Crowdfunding would fund a bounded original deliverable, not control over creators. Use existing storefront and support infrastructure; no unapproved subscriptions or security offerings. Separate sponsorship, service compensation and ownership/licensing decisions. No investment, ownership, access, mandatory membership or return on payment is implied.
 
 Related: [separate Rhapsody island blueprint](https://ceo.loptrlab.com/ren-rhapsody/journey.html#island), [independent Corridors arcade study](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball), [Loptr Lab participation mission](../../../MISSION.md).
+
+## Kickstarter campaign introduction
+
+Use the existing Loptr Lab Kickstarter profile and a project-specific pre-launch follow link once Kickstarter issues it. The first campaign is a bounded original release: digital story sampler, short interactive passage, accessible instructions and compensated testing, with final specifications, reward tiers and costs subject to review. No campaign, registration, payment, investment or artist commitment is represented as active. The existing account profile link is explicitly not a project signup.
