@@ -16,7 +16,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('main > section').nth(1).getAttribute('id'),'campaign');
   assert.equal(await page.locator('main > section').nth(2).getAttribute('id'),'corvus');
   assert.equal(await page.locator('.story-hero .ll-primary-link').getAttribute('href'),'#campaign');
-  assert.equal(await page.locator('#campaign a[href="https://www.kickstarter.com/profile/loptrlab"]').count(),1);
+  assert.equal(await page.locator('#campaign a[href="https://www.kickstarter.com/profile/loptrlab"]').count(),0,'profile must not substitute for project follow link');
   assert.match(await page.locator('#campaign').innerText(),/project-specific pre-launch signup is not available yet/);
   assert.ok(await page.locator('#campaign a[href="https://violet.daddyslittlemortis.com/demo/"]').count()===1);
   assert.match(await page.locator('#field-kit').innerText(),/PIXIE Field Kit/);
@@ -28,7 +28,7 @@ const assert=require('node:assert/strict');
   await page.locator('.dd-route-art img').scrollIntoViewIfNeeded();
   await page.locator('.dd-route-art img').evaluate(img=>img.decode());
   assert.deepEqual(await page.locator('.dd-route-art img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1600,900]);
-  assert.equal(await page.locator('#campaign a[href*="kickstarter.com/profile"]').count(),1);
+  assert.equal(await page.locator('#campaign a[href*="kickstarter.com/profile"]').count(),0); assert.equal(await page.locator('.dd-campaign-follow .ll-primary-link').getAttribute('href'),'#armoury');
   assert.match(await page.locator('#campaign').innerText(),/Not taking pledges, orders or investments/);
 
   assert.ok(await page.locator('a[href="#corvus"]').count()>=1);

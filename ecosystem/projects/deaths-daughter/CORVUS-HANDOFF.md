@@ -25,7 +25,7 @@ Related: [separate Rhapsody island blueprint](https://ceo.loptrlab.com/ren-rhaps
 
 ## Kickstarter campaign introduction
 
-Use the existing Loptr Lab Kickstarter profile and a project-specific pre-launch follow link once Kickstarter issues it. Original digital-first proposal superseded by owner direction on January 1: the first crowdfunding milestone is one validated personal programmable mission terminal (PIXIE Field Kit) with the related free-to-try adventure, accessible instructions and compensated testing. Specifications, physical paired-device acceptance, costs and delivery remain subject to review. The original story assets are retained as the world that makes the equipment meaningful. No campaign, registration, payment, investment or artist commitment is represented as active. The existing account profile link is explicitly not a project signup.
+Use only a project-specific pre-launch follow link once Kickstarter issues it. Original digital-first proposal superseded by owner direction on January 1: the first crowdfunding milestone is one validated personal programmable mission terminal (PIXIE Field Kit) with the related free-to-try adventure, accessible instructions and compensated testing. Specifications, physical paired-device acceptance, costs and delivery remain subject to review. The original story assets are retained as the world that makes the equipment meaningful. No campaign, registration, payment, investment or artist commitment is represented as active. The account profile is not a project signup and was removed from the campaign calls to action after owner review.
 
 ## City of Dreams and Violet’s Armoury
 
