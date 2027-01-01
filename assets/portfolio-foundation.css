@@ -517,3 +517,28 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 .ll-ecosystem-directory .eco-welcome-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.4rem}
 .ll-ecosystem-directory .eco-welcome-links a{min-height:3rem;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;padding-block:.5rem}
 @media(min-width:64rem){.ll-ecosystem-directory .eco-welcome{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+
+/* Corvus development mythos: preserve the complete source sheet, 20px reading
+   scale, equal story cards and text-size-driven stacking in the shared theme. */
+.dd-manuscript #corvus .dd-sword{max-width:min(100%,60rem);margin:1.5rem auto 2rem}
+.dd-manuscript #corvus :is(p:not(.eyebrow),figcaption,li){font-size:1.25rem;line-height:1.7}
+.dd-manuscript #corvus .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;gap:1.5rem;margin:1.5rem 0 2.25rem}
+.dd-manuscript #corvus .grid.two>*{min-width:0}
+.dd-manuscript #corvus .story-section-heading{margin-block:1.5rem 1rem}
+
+/* Candlelight campaign introduction: preserve the story palette and existing halo. */
+.dd-manuscript .story-hero .lead,.dd-manuscript #campaign :is(p:not(.eyebrow),li),.dd-manuscript #story-library p{font-size:1.25rem;line-height:1.7}
+.dd-manuscript #campaign .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;gap:1.5rem;margin-block:1.5rem}
+.dd-manuscript #campaign .grid.two>*{min-width:0}
+.dd-manuscript .dd-campaign-follow{margin-top:1.5rem}
+.dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;align-items:stretch}
+.dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions a{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.75rem 1rem;border:1px solid var(--site-link);border-radius:2rem;text-align:center;text-decoration:none;line-height:1.35}
+
+/* Death's Daughter campaign: one equipment-first path, with maker and route studies. */
+.dd-manuscript #campaign .dd-build-grid{align-items:stretch}
+.dd-manuscript #campaign :is(.story-section-heading,.dd-route-art){margin-block:2rem 1.25rem;scroll-margin-top:7rem}
+.dd-manuscript #campaign .dd-route-art{width:100%;max-width:60rem;margin-inline:auto}
+.dd-manuscript #campaign .dd-route-art img{display:block;width:100%;height:auto;border-radius:1rem}
+.dd-manuscript #campaign .dd-route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-block:1.5rem}
+.dd-manuscript #campaign .dd-route-grid>*{min-width:0}
+.dd-manuscript #campaign :is(h3,h4){overflow-wrap:anywhere}
