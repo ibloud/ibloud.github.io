@@ -91,7 +91,7 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .ll-collab-hero-art figcaption{margin-top:.75rem;color:var(--site-muted);font-size:1rem}
 @media(min-width:48rem){.ll-collab-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ll-collaborate main{padding-bottom:8rem}
-html:has(body:is(.ll-index,.ll-collaborate)){scroll-padding-bottom:8rem}
+html:has(body:is(.ll-index,.ll-collaborate,.ll-evidence-index)){scroll-padding-bottom:8rem}
 .ll-index .portfolio-footer{padding-bottom:calc(8rem + env(safe-area-inset-bottom,0px))}
 .ll-collaborate .ll-actions a,.ll-collaborate .ll-action-link{max-width:100%;min-width:0;overflow-wrap:anywhere}
 .ll-provenance main>section:first-child{max-width:76ch;margin-inline:auto}
@@ -164,9 +164,9 @@ html:has(body:is(.ll-index,.ll-collaborate)){scroll-padding-bottom:8rem}
 .public-test-results h4{margin-top:0;font-size:1.125rem}
 .public-test-results dl{font-size:.9rem}
 .public-record-text{white-space:pre-wrap;overflow-wrap:anywhere}
-:is(.ll-index,.ll-ecosystem,.ll-collaborate) .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
-:is(.ll-index,.ll-ecosystem,.ll-collaborate) .pixie-launcher img{width:40px;height:40px}
-@media print{:is(.ll-index,.ll-collaborate) .pixie-launcher{display:none}.ll-index .portfolio-footer{padding-bottom:2rem}}
+:is(.ll-index,.ll-ecosystem,.ll-collaborate,.ll-evidence-index) .pixie-launcher{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:inline-flex;gap:.5rem;align-items:center;padding:.7rem 1rem;min-height:3rem;background:var(--site-card);color:var(--site-link);border:1px solid var(--site-link);font-weight:700;border-radius:1rem;z-index:10;text-decoration:none}
+:is(.ll-index,.ll-ecosystem,.ll-collaborate,.ll-evidence-index) .pixie-launcher img{width:40px;height:40px}
+@media print{:is(.ll-index,.ll-collaborate,.ll-evidence-index) .pixie-launcher{display:none}.ll-index .portfolio-footer{padding-bottom:2rem}}
 .ll-ecosystem .footer{padding-bottom:7rem}
 .ll-ecosystem :is(a,button,summary){scroll-margin-block:2rem 7rem}
 /* Keep existing card headings within narrow columns at enlarged text sizes. */
@@ -504,9 +504,20 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 @media(forced-colors:active){.ll-world-sitemap .rail-atlas .rail-marker,.rail-atlas .rail-stop:before{border-color:CanvasText}.ll-world-sitemap .rail-atlas .rail-stop--new a{outline:1px solid LinkText}}
 
 /* Editorial reading scale only: independent of navigation, interactive project and app controls. */
-:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main :is(p,li,dd,blockquote){font-size:1.25rem;line-height:1.7}
-:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main h1{font-size:clamp(2rem,calc(1.5rem + 1.5vw),3rem);line-height:1.2}
-:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main h2{font-size:clamp(2rem,calc(1.75rem + .85vw),2.5rem);line-height:1.25}
+:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study) main :is(p,li,dd,blockquote),.ll-evidence-index main :is(p:not(.ll-eyebrow):not(.ll-section-label),li,dd,blockquote){font-size:1.25rem;line-height:1.7}
+:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study,.ll-evidence-index) main h1{font-size:clamp(2rem,calc(1.5rem + 1.5vw),3rem);line-height:1.2}
+:is(.ll-reading,.ll-research,.ll-provenance,.ll-provenance-ai-assisted-story-development,.ll-ecosystem-ai-development-case-study,.ll-evidence-index) main h2{font-size:clamp(2rem,calc(1.75rem + .85vw),2.5rem);line-height:1.25}
+
+/* Shared evidence and learning indexes: equal flexible cards, intact source art. */
+.ll-evidence-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:stretch;margin-block:1.5rem}
+.ll-evidence-card{display:flex;flex-direction:column;min-width:0}
+.ll-evidence-card figure{margin:0 0 1.25rem;min-width:0}
+.ll-evidence-card figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--site-bg);border-radius:.75rem;border:1px solid var(--site-border)}
+.ll-evidence-card figcaption{margin-top:.5rem;color:var(--site-muted);font-size:1rem;line-height:1.5}
+.ll-evidence-card .ll-actions{margin-top:auto;padding-top:.75rem}
+.ll-evidence-index .ll-actions a{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.ll-evidence-index main{padding-bottom:8rem}
+.ll-evidence-index .portfolio-footer{padding-bottom:calc(8rem + env(safe-area-inset-bottom,0px))}
 
 /* Ecosystem orientation — native, captioned player; no autoplay. */
 .ll-ecosystem-directory .eco-welcome{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2rem);align-items:start}
