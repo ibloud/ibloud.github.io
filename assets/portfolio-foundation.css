@@ -87,7 +87,7 @@ main>:is(p,ul,ol,dl){margin-block:1em}main>article{min-width:0}section>:last-chi
 .ll-collab-hero>*{min-width:0}
 .ll-collab-hero h1{font-size:clamp(2.25rem,4.5vw,4.5rem);line-height:1.12;letter-spacing:normal}
 .ll-collab-hero-art{width:100%;margin:0;justify-self:center;max-width:32rem}
-.ll-collab-hero-art img{display:block;width:100%;height:auto;object-fit:contain;border-radius:var(--site-radius)}
+.ll-collab-hero-art :is(img,video){display:block;width:100%;height:auto;object-fit:contain;border-radius:var(--site-radius)}
 .ll-collab-hero-art figcaption{margin-top:.75rem;color:var(--site-muted);font-size:1rem}
 @media(min-width:48rem){.ll-collab-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .ll-collaborate main{padding-bottom:8rem}
