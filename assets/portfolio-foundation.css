@@ -533,3 +533,12 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 .dd-manuscript .dd-campaign-follow{margin-top:1.5rem}
 .dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;align-items:stretch}
 .dd-manuscript :is(.story-hero,.dd-campaign-follow) .ll-actions a{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.75rem 1rem;border:1px solid var(--site-link);border-radius:2rem;text-align:center;text-decoration:none;line-height:1.35}
+
+/* Death's Daughter campaign: one equipment-first path, with maker and route studies. */
+.dd-manuscript #campaign .dd-build-grid{align-items:stretch}
+.dd-manuscript #campaign :is(.story-section-heading,.dd-route-art){margin-block:2rem 1.25rem;scroll-margin-top:7rem}
+.dd-manuscript #campaign .dd-route-art{width:100%;max-width:60rem;margin-inline:auto}
+.dd-manuscript #campaign .dd-route-art img{display:block;width:100%;height:auto;border-radius:1rem}
+.dd-manuscript #campaign .dd-route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-block:1.5rem}
+.dd-manuscript #campaign .dd-route-grid>*{min-width:0}
+.dd-manuscript #campaign :is(h3,h4){overflow-wrap:anywhere}
