@@ -134,7 +134,7 @@ def main():
                         require(items[-1]['item'] == public_url, 'breadcrumb does not end at canonical page')
                     except (ValueError, KeyError, TypeError, IndexError):
                         require(False, 'invalid breadcrumb JSON')
-        expected_nav = WORLD_NAV_LABELS if relative in ('index.html', 'collaborate/index.html', 'ecosystem/index.html', 'research/index.html', 'provenance/index.html', 'sitemap/index.html') else NAV_LABELS
+        expected_nav = WORLD_NAV_LABELS if relative in ('index.html', 'collaborate/index.html', 'ecosystem/index.html', 'research/index.html', 'provenance/index.html', 'sitemap/index.html', 'showreel/index.html') else NAV_LABELS
         require(all(page.tags.count(tag) == 1 for tag in ('main', 'h1')) and page.nav_labels == expected_nav, 'expected one primary navigation, main and h1')
         require(page.nav_labels == expected_nav, 'primary navigation labels differ')
         if relative in ('research/index.html', 'provenance/index.html'):
