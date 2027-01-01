@@ -10,7 +10,8 @@ const images=new Map([
 ]);
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
- const page=await browser.newPage();
+ const context=await browser.newContext();
+ const page=await context.newPage();
  await page.route('https://**/*',async route=>{
   const dims=images.get(route.request().url());
   if(dims) return route.fulfill({contentType:'image/svg+xml',body:`<svg xmlns="http://www.w3.org/2000/svg" width="${dims[0]}" height="${dims[1]}"/>`});
