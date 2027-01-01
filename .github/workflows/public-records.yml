@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/public-records.test.mjs
       - run: python3 tools/check_portfolio.py
+      - run: python3 -m unittest discover -s tests -p 'test_share_cards.py'
       - name: Install isolated browser-test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/public-records-tools" playwright@1.65.0 @axe-core/playwright@4.14.0
