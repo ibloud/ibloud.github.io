@@ -517,3 +517,11 @@ body.ll-card-lab .lab-table{padding:clamp(.8rem,2.5vw,1.5rem);border:1px solid v
 .ll-ecosystem-directory .eco-welcome-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.4rem}
 .ll-ecosystem-directory .eco-welcome-links a{min-height:3rem;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;padding-block:.5rem}
 @media(min-width:64rem){.ll-ecosystem-directory .eco-welcome{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+
+/* Corvus development mythos: preserve the complete source sheet, 20px reading
+   scale, equal story cards and text-size-driven stacking in the shared theme. */
+.dd-manuscript #corvus .dd-sword{max-width:min(100%,60rem);margin:1.5rem auto 2rem}
+.dd-manuscript #corvus :is(p:not(.eyebrow),figcaption,li){font-size:1.25rem;line-height:1.7}
+.dd-manuscript #corvus .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:stretch;gap:1.5rem;margin:1.5rem 0 2.25rem}
+.dd-manuscript #corvus .grid.two>*{min-width:0}
+.dd-manuscript #corvus .story-section-heading{margin-block:1.5rem 1rem}
